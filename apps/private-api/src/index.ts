@@ -10,4 +10,4 @@ serve({ fetch: app.fetch, hostname: "0.0.0.0", port }, () =>
 let deliverySyncRunning=false;
 async function syncDelivery(){if(deliverySyncRunning)return;deliverySyncRunning=true;try{await syncAutomaticDeliveries();}catch(error){console.error("Automatic delivery update failed",error);}finally{deliverySyncRunning=false;}}
 void syncDelivery();
-setInterval(()=>void syncDelivery(),5000).unref();
+setInterval(()=>void syncDelivery(),1000).unref();

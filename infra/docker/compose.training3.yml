@@ -25,7 +25,7 @@ services:
       - ../../.devcontainer/cognito/config.json:/seed-config.json:ro
   app:
     image: ${SOLAISTORE_IMAGE:-ghcr.io/solai-makes/training-2:training3}
-    ports: ['5183:8080','5184:8081']
+    ports: ['5183:8080','5184:8081','5185:8082']
     environment:
       DATABASE_URL: postgresql://postgres:local-training3-only@db:5432/training3
       COGNITO_LOCAL_ENDPOINT: http://cognito-local:9229

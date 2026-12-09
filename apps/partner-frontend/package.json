@@ -1,0 +1,16 @@
+{
+  "name": "@training2/partner-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@tanstack/vue-query": "5.108.4",
+    "vite": "8.3.5",
+    "vue": "3.5.44"
+  }
+}

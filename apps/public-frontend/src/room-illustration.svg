@@ -1,0 +1,71 @@
+<svg class="sr-illustration-art" viewBox="0 0 1024 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Home office illustration">
+<defs>
+ <linearGradient id="sr2-wall" x2="1" y2="1"><stop stop-color="var(--room-wall-start,#e8edf1)"/><stop offset="1" stop-color="var(--room-wall-end,#d4dce5)"/></linearGradient>
+ <linearGradient id="sr2-floor" x2="1" y2="1"><stop stop-color="var(--room-floor-start,#cfbda0)"/><stop offset="1" stop-color="var(--room-floor-end,#e7d8bc)"/></linearGradient>
+ <linearGradient id="sr2-wood" x2="0" y2="1"><stop stop-color="#c9ab7b"/><stop offset="1" stop-color="#a28456"/></linearGradient>
+ <linearGradient id="sr2-screen" x2="1" y2="1"><stop stop-color="#8eaac2"/><stop offset=".52" stop-color="#8eaac2"/><stop offset=".53" stop-color="#cad4df"/><stop offset="1" stop-color="#5d7b9b"/></linearGradient>
+ <linearGradient id="sr2-seat" x2="0" y2="1"><stop stop-color="#8ca5c2"/><stop offset="1" stop-color="#526b8c"/></linearGradient>
+ <filter id="sr2-shadow" x="-.25" y="-.25" width="1.5" height="1.8"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#1b2a3e" flood-opacity=".17"/></filter>
+</defs>
+<path fill="url(#sr2-wall)" d="M0 0h1024v510H0z"/>
+<path fill="url(#sr2-floor)" d="M0 510h1024v210H0z"/>
+<g stroke="#a28d7028" stroke-width="1"><path d="M80 510v210m100-210v210m100-210v210m100-210v210m100-210v210m100-210v210m100-210v210m100-210v210m100-210v210"/></g>
+<path fill="#fff5c11c" d="M85 260h240l-73 340H0z"/>
+<!-- Window: one frame, continuous mullions. -->
+<rect x="70" y="80" width="260" height="250" fill="#f7f4eb" filter="url(#sr2-shadow)"/>
+<rect x="78" y="88" width="244" height="234" fill="#b9cbdc"/>
+<path d="M200 85v240M75 202h250" stroke="#f7f4eb" stroke-width="6"/>
+<path d="M93 96h94v96H93zM211 212h99v98h-99z" fill="#ffffff15"/>
+<!-- Shelf, books, speaker, and clock. -->
+<rect x="450" y="195" width="405" height="13" rx="2" fill="url(#sr2-wood)" filter="url(#sr2-shadow)"/>
+<rect x="477" y="113" width="69" height="82" rx="5" fill="#ae926b"/>
+<rect x="482" y="118" width="59" height="72" rx="4" fill="#3d526c"/>
+<circle cx="512" cy="162" r="22" fill="#1f3045" stroke="#7895b3" stroke-width="5"/><circle cx="512" cy="162" r="11" fill="#314b69"/>
+<circle cx="512" cy="129" r="5" fill="#20354d"/>
+<g stroke-width="3"><rect x="621" y="122" width="30" height="73" fill="#7693b4" stroke="#8ca5be"/><rect x="657" y="136" width="29" height="59" fill="#c5ad7f" stroke="#d4bf95"/><rect x="693" y="129" width="29" height="66" fill="#a7aaa3" stroke="#b9bbb5"/></g>
+<circle cx="920" cy="135" r="44" fill="#f5eddb" stroke="#ae9870" stroke-width="4"/>
+<path d="M920 107v29l24 13" fill="none" stroke="#435874" stroke-width="2.5" stroke-linecap="round"/>
+<!-- Floor rug, chair ground shadow, and desk legs. -->
+<ellipse cx="537" cy="632" rx="315" ry="63" transform="rotate(-4 537 632)" fill="#c0bea4"/>
+<g stroke="#e6dfc64d" stroke-width="2"><path d="M281 614l489-27m-519 40l565-29m-569 43l584-32m-578 45l570-31m-535 42l500-26m-440 37l355-19"/></g>
+<ellipse cx="592" cy="671" rx="110" ry="14" fill="#3347601c"/>
+<path d="M159 440h21v185h-21zM776 440h21v185h-21z" fill="#947b55"/>
+<!-- Monitor and its connected stand. -->
+<rect x="370" y="259" width="302" height="166" rx="7" fill="#23364b"/>
+<rect x="377" y="266" width="288" height="151" rx="2" fill="url(#sr2-screen)"/>
+<path d="M509 421h24v16h-24z" fill="#354a64"/>
+<ellipse cx="521" cy="439" rx="43" ry="5" fill="#354a64"/>
+<!-- Desk surface and a lamp supported on that surface. -->
+<rect x="122" y="439" width="700" height="20" rx="4" fill="url(#sr2-wood)" filter="url(#sr2-shadow)"/>
+<ellipse cx="241" cy="433" rx="50" ry="5" fill="#aa9168"/>
+<path d="M235 433l15-111h10l-15 111z" fill="#aa9168"/>
+<path d="M214 275h53l47 54H173z" fill="#e3c277"/>
+<path d="M214 275h53l13 54h-74z" fill="#f4d58d" opacity=".4"/>
+<!-- Keyboard and desk organizer. -->
+<path d="M411 428h225l-7 12H405z" fill="#d8e2eb" stroke="#98aabd" stroke-width="2"/>
+<g stroke="#f9f8ef" stroke-width="6"><path d="M417 431h210"/></g>
+<path d="M432 427l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12" stroke="#a4b4c4" stroke-width="2"/>
+<rect x="696" y="414" width="73" height="24" rx="2" fill="#b39a6e" stroke="#d4c298" stroke-width="2"/><path d="M719 416v21m24-21v21" stroke="#8f794f" stroke-width="2"/>
+<!-- Headphones: aligned band, earcups, stand and base. -->
+<path d="M795 361v72" stroke="#465c78" stroke-width="6"/>
+<ellipse cx="795" cy="435" rx="24" ry="3" fill="#465c78"/>
+<path d="M753 357v-12a42 42 0 0184 0v12" fill="none" stroke="#26384d" stroke-width="7"/>
+<rect x="744" y="345" width="17" height="33" rx="5" fill="#6e87a6"/>
+<rect x="829" y="345" width="17" height="33" rx="5" fill="#6e87a6"/>
+<!-- Complete office chair, with uninterrupted connections down to the wheels. -->
+<g filter="url(#sr2-shadow)">
+ <path d="M519 482q0-22 24-25h94q24 3 24 25v91H519z" fill="url(#sr2-seat)" stroke="#405774" stroke-width="5"/>
+ <path d="M531 478q57-12 117 0" fill="none" stroke="#b1c5dc" stroke-opacity=".45" stroke-width="2"/>
+ <path d="M512 554v31m157-31v31" stroke="#3e536d" stroke-width="8"/>
+ <path d="M501 552h26m129 0h26" stroke="#2a3f56" stroke-width="10" stroke-linecap="round"/>
+ <path d="M513 568h153q12 0 15 13v10q-84 14-181 0v-10q2-13 13-13z" fill="#7895b6" stroke="#405774" stroke-width="4"/>
+ <path d="M585 592h12v57h-12z" fill="#7f94ab" stroke="#3e536d" stroke-width="2"/>
+ <path d="M591 645l-72 15m72-15l73 15m-73-15v29" stroke="#344d68" stroke-width="8" stroke-linecap="round"/>
+ <rect x="507" y="656" width="22" height="14" rx="5" fill="#22384e"/><rect x="654" y="656" width="22" height="14" rx="5" fill="#22384e"/><rect x="580" y="670" width="22" height="14" rx="5" fill="#22384e"/>
+</g>
+<!-- Planter and leaves stay on the right, clear of the desk and chair. -->
+<path d="M939 532l12-190" stroke="#7895a3" stroke-width="3"/>
+<path d="M944 434q-59-4-72-43q52 0 72 43z" fill="#6f89a9"/><path d="M947 397q48 0 67-39q-50 0-67 39z" fill="#7d98b6"/><path d="M940 495q51 0 68-37q-51 0-68 37z" fill="#6f89a9"/>
+<path d="M899 526h84v95q-2 13-15 13h-54q-13 0-15-13z" fill="#c79770"/>
+<path d="M899 526h84v8h-84z" fill="#d5ac89"/>
+</svg>

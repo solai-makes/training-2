@@ -1,0 +1,141 @@
+/* Shared semantic paint. Layout, product illustrations, photographs and 3D materials stay separate. */
+html[data-theme],html[data-theme] body { background:var(--ui-page);color:var(--ui-ink); }
+html[data-theme] #app {
+  --ui-context-ink:var(--ui-ink);--ui-context-muted:var(--ui-muted);
+  color:var(--ui-ink);background:var(--ui-page);accent-color:var(--ui-primary);
+}
+html[data-theme] #app :where(.shop-app,.staff-app,.partner-app,.workspace,.workspace-main,.shop-main,.main-content,.storefront,.staff-login) {
+  background:var(--ui-page);color:var(--ui-ink);
+}
+html[data-theme] #app :where(div,span,li,dt,dd,button,a) { color:inherit; }
+/* Resolve text from its surface context, including headings inside badges and dark hero panels. */
+html[data-theme] #app :where(h1,h2,h3,h4,h5,p,strong,b,code,label,address,td,legend,.price,.product-title,.product-name,.detail-price,.summary-total,.brand,.header-account,.header-cart,.field>span,.check-label,.reference-code) { color:var(--ui-context-ink); }
+html[data-theme] #app :where(small,time,.muted,.fine-print,.eyebrow,.growth-muted,.product-description,.product-category,.stock-line,.converted-price,.sidebar-caption,.nav-item,.metric>span,.analytics-kpi>span,.rank-name small,.editor-hint,.schedule,.delivery-disclosure,.milestone-copy time,.order-progress p,.receipt-download-note) { color:var(--ui-context-muted); }
+html[data-theme] #app :where(.brand b,.brand i,.brand>span,.brand>strong,.header-account strong,.header-account small,.department-nav button,.search-box .icon) { color:inherit; }
+
+/* Main surfaces reset the foreground context together with their background. */
+html[data-theme] #app :where(
+  .card,.product-card,.dialog,.overlay>.dialog,.sidebar,.topbar,.shop-header,.site-header,.header,.workspace-header,
+  .order-card,.filter-row,.catalog-filter-panel,.analytics-card,.chart-card,.analytics-panel,.panel,.metric-card,.stat-card,.summary,
+  .dropdown,.login-card,.growth-card,.tools-panel,.helper-panel,.notification-item,.wishlist-item,.notification-popover,
+  .search-suggestions,.product-editor-dialog,.fleet-partner-card,.fleet-panel,.restock-panel,.reference-search,.reference-result,
+  .delivery-detail,.delivery-hero,.delivery-progress,.customer-login-dialog,.payment-dialog,.payment-panel,
+  .catalog-subcategories,.catalog-page-navigation.bottom,.local-login,.photo-editor-preview,.sales-donut>div,.fleet-tracking,
+  .revenue-tooltip,.price-chart-tooltip,.revenue-hover-card,.skip-link,.room-bundle-dialog,.space-card,.rb-budget,.rb-product,.rb-summary,.rb-preview
+) {
+  --ui-context-ink:var(--ui-ink);--ui-context-muted:var(--ui-muted);
+  background:var(--ui-surface);color:var(--ui-ink);border-color:var(--ui-border);
+}
+/* Nested panels and order metadata must never retain a pale background in dark mode. */
+html[data-theme] #app :where(
+  .order-top,.order-header,.order-head,.order-progress-summary,.delivery-arrival,.delivery-mode,.delivery-person-card,
+  .tools-note,.coupon-box,.coupon-unlock,.coupon-offer-row>span,.variant-summary>div,.price-history-kpis>div,
+  .stock-chart-totals>div,.editor-price-preview,.editor-sale-toggle,.editor-section-heading>span,.offer-preview,
+  .metrics>div,.destination,.practice-history,.driver-details>div,.growth-row,.growth-message,.bubble.received,
+  .empty-state,.healthy-state,.sidebar-help,.customer-login-success,.catalog-price-input,.catalog-filter-toggle,
+  .saved-address,.quantity,.ticket,.search-box,.rank-number,.activity-delta,.fleet-avatar,.fleet-step-number,
+  .art-button,.product-art,.mini-art,.float-label,.wishlist-heart,.notification-item.unread,
+  .saved-address-picker,.variant-picker,.product-label,.step,.payment-option,.payment-quote,.points-balance,.search-view-all,
+  .photo-editor,.stock-preview,.segmented,.empty-icon,.courier-avatar,.driver-details,.milestone-symbol,.fleet-duty-switch,
+  .coupon-celebration,.coupon-teaser,.coupon-offer-row,.revenue-hover-orders b,.skeleton div,.skeleton p
+) {
+  --ui-context-ink:var(--ui-ink);--ui-context-muted:var(--ui-muted);
+  background:var(--ui-raised);color:var(--ui-ink);border-color:var(--ui-border);
+}
+html[data-theme] #app :where(.order-top small,.order-top strong,.order-top code,.order-reference-row,.order-product small,.order-body,.order-progress-summary small,.order-progress-summary strong) { color:var(--ui-context-ink); }
+html[data-theme] #app .order-top small { color:var(--ui-muted); }
+html[data-theme] #app :where(.department-nav,.editor-footer,.dialog-actions,.order-reference-row,.order-body,.order-top,.delivery-order-total,.summary-line,.summary-total,.growth-row,.activity-row,.history-row,.staff-delivery-meta,.fleet-edit-profile,.fleet-edit-zones,.stock-ranking,.shopping-tools-nav,.benefits) { border-color:var(--ui-border); }
+html[data-theme] #app :where(.department-nav,.editor-footer,.dialog-actions) { background:var(--ui-surface);color:var(--ui-ink); }
+
+/* Forms, native menus and autofill all follow the selected mode. */
+html[data-theme] #app :where(input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea,.password-field) {
+  background:var(--ui-inset);color:var(--ui-ink);border-color:var(--ui-control-border);caret-color:var(--ui-ink);
+}
+html[data-theme] #app :where(input,textarea)::placeholder { color:var(--ui-muted);opacity:1; }
+html[data-theme] #app input:-webkit-autofill { -webkit-text-fill-color:var(--ui-ink);-webkit-box-shadow:0 0 0 1000px var(--ui-inset) inset;caret-color:var(--ui-ink); }
+html[data-theme] #app :where(input[type=checkbox],input[type=radio]) { accent-color:var(--ui-primary); }
+html[data-theme] #app :where(input,select,textarea,button,a):focus-visible { outline-color:var(--ui-focus); }
+html[data-theme] #app :where(th,.tools-table th) { background:var(--ui-raised);color:var(--ui-muted);border-color:var(--ui-border); }
+html[data-theme] #app :where(td,.tools-table td) { border-color:var(--ui-border); }
+
+/* Controls use explicit pairs, rather than borrowing a text colour from their parent. */
+html[data-theme] #app :where(.btn,.theme-toggle,.icon-button,.close-dialog,.back-to-top,.helper-shortcut,.hero-rotation-toggle,.compare-toggle,.duty,.catalog-filter-panel>.btn) {
+  --ui-context-ink:var(--ui-ink);--ui-context-muted:var(--ui-muted);
+  background:var(--ui-raised);color:var(--ui-ink);border-color:var(--ui-control-border);
+}
+html[data-theme] #app :where(.btn.primary,.btn.dark,.photo-upload,.helper-toggle,.home-outdoor-buy,.subcategory-chips button[aria-pressed=true],.page-number[aria-current=page],.partner-app button:not(.secondary):not(.quiet):not(.ticket):not(.duty):not(.theme-toggle)) {
+  --ui-context-ink:var(--ui-on-primary);--ui-context-muted:var(--ui-on-primary);
+  background:var(--ui-primary);color:var(--ui-on-primary);border-color:var(--ui-primary);
+}
+html[data-theme] #app :where(.btn.primary,.btn.dark,.partner-app button:not(.secondary):not(.quiet):not(.ticket):not(.duty):not(.theme-toggle)):hover:not(:disabled) { background:var(--ui-primary-hover); }
+html[data-theme] #app :where(.btn.text,.btn.plain,.partner-app .quiet,.partner-app nav button,.sidebar nav>button,.shopping-tools-nav .btn,.department-nav button) {
+  --ui-context-ink:var(--ui-ink);--ui-context-muted:var(--ui-muted);
+  background:transparent;color:var(--ui-ink);
+}
+html[data-theme] #app :where(.btn.secondary,.partner-app button.secondary,.partner-app .ticket,.partner-app .duty) { background:var(--ui-raised);color:var(--ui-ink);border-color:var(--ui-control-border); }
+html[data-theme] #app :where(.sidebar nav>button.selected,.partner-app nav button.active,.ticket.selected,.growth-row.is-selected,.shopping-tools-nav .btn.active,.compare-toggle[aria-pressed=true],.chip.selected,.catalog-filter-toggle:has(input:checked)) {
+  --ui-context-ink:var(--ui-primary-ink);--ui-context-muted:var(--ui-primary-ink);
+  background:var(--ui-primary-soft);color:var(--ui-primary-ink);border-color:var(--ui-primary);
+}
+html[data-theme] #app :where(.nav-count,.badge,.pill,.tools-pill,.growth-status,.tracking-step,.staff-delivery-status,.cart-count,.avatar,.fleet-partner-top .fleet-available,.fleet-partner-top .fleet-busy) {
+  --ui-context-ink:var(--ui-primary-ink);--ui-context-muted:var(--ui-primary-ink);
+  background:var(--ui-primary-soft);color:var(--ui-primary-ink);border-color:var(--ui-control-border);
+}
+html[data-theme] #app :where(.tracking-step.complete,.milestone-dot,.timeline .done>span,.fleet-steps li.complete .fleet-step-number,.delivery-milestone.complete .milestone-dot) { background:var(--ui-primary-soft);color:var(--ui-primary-ink);border-color:var(--ui-primary); }
+html[data-theme] #app :where(.growth-message.sent,.bubble.sent) { background:var(--ui-primary-soft);color:var(--ui-primary-ink);--ui-context-ink:var(--ui-primary-ink);--ui-context-muted:var(--ui-primary-ink); }
+
+/* Distinct semantic status colours remain readable in either mode. */
+html[data-theme] #app :where(.success-banner,.success-check,.customer-login-success,.return-status-refunded,.return-status-approved,.pill.success) {
+  --ui-context-ink:var(--ui-success-ink);--ui-context-muted:var(--ui-success-ink);
+  background:var(--ui-success-surface);color:var(--ui-success-ink);border-color:var(--ui-success-ink);
+}
+html[data-theme] #app :where(.connection-banner,.alert:not(.error),.demo-notice,.return-status-requested,.offer-countdown,.coupon-applied) {
+  --ui-context-ink:var(--ui-warning-ink);--ui-context-muted:var(--ui-warning-ink);
+  background:var(--ui-warning-surface);color:var(--ui-warning-ink);border-color:var(--ui-warning-ink);
+}
+html[data-theme] #app :where(.error-banner,.form-error,.editor-save-error,.alert.error,.wishlist-heart[aria-pressed=true],.coupon-error,.return-status-rejected,.return-rejected,.sale-tag,.notification-count) {
+  --ui-context-ink:var(--ui-danger-ink);--ui-context-muted:var(--ui-danger-ink);
+  background:var(--ui-danger-surface);color:var(--ui-danger-ink);border-color:var(--ui-danger-ink);
+}
+html[data-theme] #app :where(.green,.trend-up,.coupon-savings,.fleet-available) { color:var(--ui-success-ink); }
+html[data-theme] #app :where(.trend-down,.coupon-error) { color:var(--ui-danger-ink); }
+html[data-theme] #app .btn.danger-solid { background:var(--ui-danger-surface);color:var(--ui-danger-ink);border-color:var(--ui-danger-ink); }
+
+/* Marketing and payment illustrations may use a dark surface in both modes, with paired ink. */
+html[data-theme] #app :where(.announcement,.store-footer:not(.store-footer-compact),.fictional-card,.fleet-status-hero,.price-chart-premium,.local-cart-toast) {
+  --ui-context-ink:var(--ui-inverse-ink);--ui-context-muted:var(--ui-inverse-muted);
+  background:var(--ui-inverse-surface);color:var(--ui-inverse-ink);border-color:var(--ui-control-border);
+}
+html[data-theme] #app :where(.footer-back-top) { background:var(--ui-inverse-surface);color:var(--ui-inverse-ink);border-color:var(--ui-control-border); }
+html[data-theme] #app :where(.footer-link,.footer-copyright,.footer-about p,.footer-about small) { color:var(--ui-context-muted); }
+html[data-theme] #app :where(.store-footer-compact) { background:var(--ui-page);color:var(--ui-muted);--ui-context-ink:var(--ui-ink);--ui-context-muted:var(--ui-muted);border-color:var(--ui-border); }
+html[data-theme] #app :where(.hero.hero-carousel) { background:linear-gradient(135deg,var(--ui-raised),var(--ui-primary-soft));color:var(--ui-ink);--ui-context-ink:var(--ui-ink);--ui-context-muted:var(--ui-muted); }
+html[data-theme] #app :where(.hero-copy) { background:transparent; }
+html[data-theme] #app :where(.hero-dots .active span,.on .switch,.stock-rank-track i) { background:var(--ui-primary); }
+html[data-theme] #app :where(.benefits,.growth-announcement,.growth-banner,.growth-redeem) { background:var(--ui-raised);color:var(--ui-ink);border-color:var(--ui-border); }
+html[data-theme] #app :where(.overlay,.modal-backdrop,.dialog-backdrop) { background:#020712b3; }
+/* QR artwork intentionally keeps its own black/white contrast; images and canvases are untouched. */
+
+/* Existing specialised views consume the same tokens instead of maintaining separate palettes. */
+html[data-theme] #app :where(.sales-dashboard,.profit-page) { --chart-primary:var(--ui-primary);--chart-secondary:var(--ui-chart-secondary);--chart-grid:var(--ui-border);--chart-muted:var(--ui-muted);--chart-area:color-mix(in srgb,var(--ui-primary) 13%,transparent);--chart-surface:var(--ui-surface); }
+html[data-theme] #app :where(.stock-report) { --stock-line:var(--ui-primary);--stock-in:var(--ui-primary);--stock-out:var(--ui-chart-secondary);--stock-label:var(--ui-ink);--stock-muted:var(--ui-muted);--stock-grid:var(--ui-border);--stock-area:color-mix(in srgb,var(--ui-primary) 13%,transparent); }
+html[data-theme] #app :where(.staff-support-page) { --support-card:var(--ui-surface);--support-row:var(--ui-raised);--support-ink:var(--ui-ink);--support-muted:var(--ui-muted);--support-line:var(--ui-border);--support-control-line:var(--ui-control-border);--support-accent:var(--ui-primary);--support-badge:var(--ui-primary-soft);--support-badge-ink:var(--ui-primary-ink);--support-sent:var(--ui-primary-soft); }
+html[data-theme] #app :where(.staff-login-page) { --login-bg:var(--ui-page);--login-card:var(--ui-surface);--login-ink:var(--ui-ink);--login-muted:var(--ui-muted);--login-line:var(--ui-border);--login-control-line:var(--ui-control-border);--login-input:var(--ui-inset);--login-accent:var(--ui-primary-ink);--login-button:var(--ui-primary);--login-button-ink:var(--ui-on-primary);--login-story-start:var(--ui-inverse-surface);--login-story-end:var(--ui-page);--login-story-ink:var(--ui-inverse-ink);--login-story-muted:var(--ui-inverse-muted);--login-control:var(--ui-inverse-surface);--login-error:var(--ui-danger-ink);--login-error-bg:var(--ui-danger-surface); }
+html[data-theme] #app .staff-login-story { --ui-context-ink:var(--ui-inverse-ink);--ui-context-muted:var(--ui-inverse-muted);background:var(--ui-inverse-surface);color:var(--ui-inverse-ink); }
+html[data-theme] #app .staff-login-topbar .theme-toggle,html[data-theme] #app .staff-login-topbar select { background:var(--ui-inverse-surface);color:var(--ui-inverse-ink); }
+html[data-theme] #app :where(.home3d-root) { --home-card:var(--ui-surface);--home-ink:var(--ui-ink);--home-muted:var(--ui-muted);--home-line:var(--ui-border);--home-soft:var(--ui-raised); }
+html[data-theme] #app :where(.delivery-page) { --delivery-accent:var(--ui-primary); }
+html[data-theme] #app :where(.partner-app>header) { border-color:var(--ui-border);flex-wrap:wrap; }
+html[data-theme] #app :where(.partner-app nav,.partner-app .timeline li,.partner-app .history-row) { border-color:var(--ui-border); }
+html[data-theme] #app :where(.partner-app .timeline li,.partner-app .schedule,.partner-app .welcome>p) { color:var(--ui-muted); }
+html[data-theme] #app :where(.partner-app .timeline li.done) { color:var(--ui-primary-ink);border-color:var(--ui-primary); }
+
+html[data-theme] #app :where(select option,select optgroup) { background:var(--ui-surface);color:var(--ui-ink); }
+html[data-theme] #app :where(.search-suggestions-title,.catalog-page-summary,.editor-price-preview>span) { color:var(--ui-muted); }
+html[data-theme] #app :where(.price-chart-premium svg text) { fill:var(--ui-inverse-muted); }
+html[data-theme] #app :where(.department-nav button.selected) { color:var(--ui-primary-ink);border-color:var(--ui-primary); }
+
+html[data-theme] #app :where(.room-builder) { --rb-card:var(--ui-surface);--rb-ink:var(--ui-ink);--rb-muted:var(--ui-muted);--rb-line:var(--ui-border);--rb-soft:var(--ui-raised); }
+html[data-theme] #app :where(.room-bundle-open,.room-bundle-actions>button:last-child,.space-home-entry button,.home-enter-cta,.home-door-marker,.home-outdoor-buy,.home-product-panel>.home-button:first-of-type,.home-outdoor-product>.home-button,.home-room-nav button[aria-pressed=true],.home-side-tabs button[aria-pressed=true]) {
+ --ui-context-ink:var(--ui-on-primary);--ui-context-muted:var(--ui-on-primary);background:var(--ui-primary);color:var(--ui-on-primary);border-color:var(--ui-primary);
+}

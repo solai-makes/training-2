@@ -598,12 +598,13 @@ function translateChildren(value: any): any {
 export const h: typeof vueH = ((...args: any[]) => {
   // Reading the locale in every render makes even an English-only view react to changes.
   language.value;
-  if (
+  const preserve=args[1]?.translate==="no";
+  if (!preserve&&
     args.length === 2 &&
     (typeof args[1] === "string" || Array.isArray(args[1]))
   )
     args[1] = translateChildren(args[1]);
-  else if (args.length >= 3) args[2] = translateChildren(args[2]);
+  else if (!preserve&&args.length >= 3) args[2] = translateChildren(args[2]);
   if (
     args[1] &&
     typeof args[1] === "object" &&

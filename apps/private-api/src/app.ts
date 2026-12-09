@@ -1,3 +1,4 @@
+import {partnerRoutes} from "./partner-routes.ts";
 import {saveStaffProduct,deleteStaffProduct,productDto as dto} from './product-service.ts';
 import {graphqlHandler} from './graphql.ts';
 import { roleFor, demand } from "../../../packages/prisma/src/store-growth.ts";
@@ -61,6 +62,7 @@ app.use("*", async (c, next) => {
 
 app.use("/graphql",bodyLimit({maxSize:1250000}));
 app.post("/graphql",graphqlHandler);
+app.route("/partner",partnerRoutes);
 app.get("/health", (c) => c.json({ status: "ok", service: "private-api" }));
 
 app.post("/auth/login", async (c) => {

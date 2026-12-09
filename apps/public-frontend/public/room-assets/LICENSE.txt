@@ -1,0 +1,1 @@
+Room visualization assets from Poly Haven (https://polyhaven.com). All downloaded assets are CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ . Original file URLs and checksums are recorded in sources.json. Models are visual references, not exact catalog SKU scans.

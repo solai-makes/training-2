@@ -448,7 +448,7 @@ export function useStaffShopping(
     ];
   }
   function returnsPage() {
-    return [
+    return [h("section", { class: "staff-returns-page" }, [
       alert(),
       h(
         "p",
@@ -600,7 +600,7 @@ export function useStaffShopping(
               ]),
             ),
           ),
-    ];
+    ])];
   }
   return { refresh, pricesPage, variantsPage, returnsPage };
 }

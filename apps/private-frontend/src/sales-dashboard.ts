@@ -107,7 +107,7 @@ export function salesDashboard(
         h(
           "p",
           { class: "muted" },
-          `${r.from} → ${r.to} · JPY · ${t("Auto-refresh every 4 seconds")}`,
+          `${r.from} → ${r.to} · JPY · ${t("Auto-refresh every 2 seconds")}`,
         ),
       ]),
       h("div", { class: "analytics-actions" }, [
@@ -189,7 +189,7 @@ export function salesDashboard(
         h("h3", "Revenue trend"),
         h("p", { class: "muted" }, "Confirmed order value · JPY"),
         h("p",{class:"fine-print"},"Hover, tap or focus a point to see daily sales."),
-        h(RevenueChart,{key:r.from+":"+r.to,daily:r.daily,from:r.from,to:r.to}),
+        h(RevenueChart,{samplePreview:true,key:r.from+":"+r.to,daily:r.daily,from:r.from,to:r.to}),
         h("details", [
           h("summary", "Daily figures"),
           h("div", { class: "analytics-table-scroll" }, [

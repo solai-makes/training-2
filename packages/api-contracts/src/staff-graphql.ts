@@ -199,7 +199,7 @@ export const staffOperations: StaffOperation[] = [
     args: {},
     result: "StaffPartnerPage",
     selection:
-      "items { id name code sample experienceYears rating onDuty zones dispatchState orderId }",
+      "items { id name code sample experienceYears rating onDuty zones vehicleType profileDetails completedOrders dispatchState orderId }",
     permission: "orders:view",
   },
   {
@@ -313,7 +313,7 @@ export const staffOperations: StaffOperation[] = [
     kind: "query",
     method: "GET",
     path: "/store/growth/support",
-    args: {},
+    args: {audience:"String"},
     result: "JSON",
     permission: "support:write",
   },

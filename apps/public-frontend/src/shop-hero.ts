@@ -53,24 +53,22 @@ export const ShopHero = defineComponent({
   emits: { explore: (category: string) => !!category },
   setup(_props, { emit }) {
     const index = ref(0),
-      paused = ref(matchMedia("(prefers-reduced-motion: reduce)").matches),
-      hovered = ref(false),
-      focused = ref(false);
+      paused = ref(matchMedia("(prefers-reduced-motion: reduce)").matches);
     let timer: ReturnType<typeof setInterval> | undefined;
     const change = (next: number) => {
       index.value = (next + slides.length) % slides.length;
     };
-    onMounted(() => {
+    function startRotation(){
+      clearInterval(timer);
       timer = setInterval(() => {
         if (
           !paused.value &&
-          !hovered.value &&
-          !focused.value &&
           document.visibilityState === "visible"
         )
           change(index.value + 1);
       }, 6000);
-    });
+    }
+    onMounted(startRotation);
     onBeforeUnmount(() => clearInterval(timer));
     return () => {
       const slide = slides[index.value];
@@ -81,20 +79,6 @@ export const ShopHero = defineComponent({
           role: "region",
           "aria-roledescription": "carousel",
           "aria-label": "Featured collections",
-          onMouseenter: () => {
-            hovered.value = true;
-          },
-          onMouseleave: () => {
-            hovered.value = false;
-          },
-          onFocusin: () => {
-            focused.value = true;
-          },
-          onFocusout: (event: FocusEvent) => {
-            focused.value = (event.currentTarget as HTMLElement).contains(
-              event.relatedTarget as Node | null,
-            );
-          },
         },
         [
           h(
@@ -163,7 +147,7 @@ export const ShopHero = defineComponent({
                     class: i === index.value ? "active" : "",
                     "aria-label": `Show ${item.category}, slide ${i + 1}`,
                     "aria-pressed": i === index.value,
-                    onClick: () => change(i),
+                    onClick: () => {change(i);startRotation();},
                   },
                   h("span"),
                 ),
@@ -185,6 +169,7 @@ export const ShopHero = defineComponent({
                 "aria-pressed": paused.value,
                 onClick: () => {
                   paused.value = !paused.value;
+                  if(!paused.value)startRotation();
                 },
               },
               paused.value ? "▶ Play" : "Ⅱ Pause",

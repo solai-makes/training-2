@@ -1,0 +1,109 @@
+.staff-support-page {
+  --support-card: #ffffff;
+  --support-row: #f5f8fd;
+  --support-ink: #192e48;
+  --support-muted: #4e6582;
+  --support-line: #c9d5e5;
+  --support-control-line: #788ca7;
+  --support-accent: #2058ad;
+  --support-badge: #e0ecff;
+  --support-badge-ink: #244e89;
+  --support-sent: #e4efff;
+}
+html[data-theme="dark"] .staff-support-page {
+  --support-card: #141d2b;
+  --support-row: #1b293d;
+  --support-ink: #e8f0ff;
+  --support-muted: #b8c9e2;
+  --support-line: #3c526e;
+  --support-control-line: #6b819d;
+  --support-accent: #9bc5ff;
+  --support-badge: #294366;
+  --support-badge-ink: #deebff;
+  --support-sent: #203d62;
+}
+html[data-theme] .staff-support-page > .growth-card {
+  background: var(--support-card);
+  color: var(--support-ink);
+  border-color: var(--support-line);
+}
+.staff-support-inbox,
+.staff-support-thread { display: grid; gap: 18px; align-content: start; }
+.staff-support-page .growth-card > :is(h2, p, .field, .growth-actions) { margin: 0; }
+.staff-support-page h2 { color: var(--support-ink); line-height: 1.5; overflow-wrap: anywhere; }
+.staff-support-page .growth-muted { color: var(--support-muted); line-height: 1.8; }
+.staff-support-page .growth-list { gap: 12px; }
+html[data-theme] .staff-support-page .growth-row {
+  background: var(--support-row);
+  border: 1px solid var(--support-line);
+  border-radius: 13px;
+  padding: 0;
+  gap: 12px;
+  align-items: center;
+  overflow: hidden;
+}
+html[data-theme] .staff-support-page .growth-row.is-selected { border-color: var(--support-accent); box-shadow: inset 3px 0 var(--support-accent); }
+.staff-support-page .growth-ticket-button {
+  flex: 1 1 240px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--support-ink);
+  padding: 16px 18px;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.staff-support-page .growth-ticket-button:hover { background: color-mix(in srgb, var(--support-accent) 7%, transparent); }
+.staff-support-page .growth-ticket-button strong { color: var(--support-ink); font-size: 14px; line-height: 1.65; }
+.staff-support-page .growth-ticket-button small { color: var(--support-muted); font-size: 12px; line-height: 1.7; margin-top: 6px; }
+.staff-support-page .growth-status {
+  background: var(--support-badge);
+  color: var(--support-badge-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin: 0 16px 0 0;
+  max-width: 180px;
+}
+html[data-theme] .staff-support-page .growth-message { background: var(--support-row); color: var(--support-ink); font-size: 14px; line-height: 1.8; }
+html[data-theme] .staff-support-page .growth-message.sent { background: var(--support-sent); }
+.staff-support-page .growth-message small { color: var(--support-muted); line-height: 1.7; margin-bottom: 7px; }
+html[data-theme] .staff-support-page .field > span { color: var(--support-ink); }
+html[data-theme] .staff-support-page :is(input, textarea, select, .btn.secondary) {
+  background: var(--support-row);
+  color: var(--support-ink);
+  border-color: var(--support-control-line);
+}
+.staff-support-page :is(button, input, textarea, select):focus-visible { outline: 2px solid var(--support-accent); outline-offset: -3px; }
+
+/* Inventory totals need their own ink instead of inheriting the sidebar's pale text. */
+html[data-theme] .staff-app .sidebar nav > button > .nav-count {
+  color: #244e89;
+  background: #e0ecff;
+  border: 1px solid #9db6da;
+  min-width: 36px;
+  min-height: 25px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+}
+html[data-theme="dark"] .staff-app .sidebar nav > button > .nav-count { color: #deebff; background: #294366; border-color: #607fa6; }
+@media(max-width:600px) {
+  .staff-support-inbox, .staff-support-thread { gap: 15px; }
+  .staff-support-page .growth-ticket-button { padding: 14px 15px; }
+  .staff-support-page .growth-status { margin: 0 15px 14px; }
+  html[data-theme] .staff-support-page .growth-row { gap: 0; }
+}

@@ -1,0 +1,89 @@
+/* Report sections keep their own rhythm, including when notices wrap. */
+.profit-report,
+.staff-returns-page {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.profit-report > *,
+.staff-returns-page > * { min-width: 0; margin: 0; }
+.profit-report > .tools-note,
+.staff-returns-page > .tools-note {
+  padding: 16px 18px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.profit-report > .fine-print { line-height: 1.85; max-width: 100%; }
+.staff-returns-page .tools-panel-heading { flex-wrap: wrap; }
+.staff-returns-page .tools-pill { white-space: normal; overflow-wrap: anywhere; }
+html[data-theme="dark"] :is(.profit-page, .staff-returns-page) .tools-note {
+  color: #c0d0e4;
+  background: #19212c;
+  border-color: #35465c;
+}
+
+/* Values sit above the bars, with reserved headroom even for the highest value. */
+.stock-report { --stock-in: #397de0; --stock-out: #526780; --stock-label: #344b68; }
+html[data-theme="dark"] .stock-report {
+  --stock-in: #75aaff;
+  --stock-out: #a0b5d1;
+  --stock-label: #e4edfa;
+}
+.stock-report .movement-chart,
+.stock-report .closing-chart { min-width: 0; }
+.movement-chart-viewport { overflow-x: auto; padding: 0 2px 6px; }
+.movement-chart-viewport:focus-visible { outline: 2px solid var(--stock-line); outline-offset: 3px; border-radius: 6px; }
+.stock-report .movement-bars {
+  display: grid;
+  grid-template-columns: repeat(var(--movement-columns), minmax(0, 1fr));
+  height: auto;
+  min-width: var(--movement-min-width);
+  margin-top: 16px;
+  padding-top: 28px;
+  gap: 12px;
+}
+.stock-report .movement-bars.compact { gap: 3px; }
+.stock-report .movement-day { gap: 10px; }
+.stock-report .movement-pair {
+  height: 180px;
+  flex: none;
+  gap: 6px;
+  border-color: var(--stock-grid);
+}
+.stock-report .compact .movement-pair { gap: 2px; }
+.stock-report .movement-pair > div {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+}
+.stock-report .movement-value {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--stock-label);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.stock-report .movement-in,
+.stock-report .legend-in:before,
+.stock-report .stock-rank-track i { background: var(--stock-in); }
+.stock-report .movement-out,
+.stock-report .legend-out:before { background: var(--stock-out); }
+.stock-report .stock-chart-totals .current strong,
+.stock-report .stock-chart-totals .incoming strong { color: var(--stock-in); }
+.stock-report .stock-chart-totals .outgoing strong { color: var(--stock-out); }
+.stock-report .movement-day small,
+.stock-report .chart-legend,
+.stock-report .stock-rank-row > span { color: var(--stock-muted); }
+.stock-report h3 { color: var(--stock-label); }
+.stock-report .stock-ranking { border-color: var(--stock-grid); }
+@media (max-width: 560px) {
+  .profit-report, .staff-returns-page { gap: 16px; }
+  .profit-report > .tools-note, .staff-returns-page > .tools-note { padding: 14px 16px; }
+}

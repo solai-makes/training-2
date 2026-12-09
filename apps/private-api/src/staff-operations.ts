@@ -40,6 +40,7 @@ import { staffOperations } from "../../../packages/api-contracts/src/staff-graph
 import { saveStaffProduct, deleteStaffProduct } from "./product-service.ts";
 export type StaffContext = { actor: string; role: Role };
 type Args = {
+ audience?:unknown;
   id?: unknown;
   input?: unknown;
   productId?: unknown;
@@ -345,7 +346,7 @@ export async function executeStaffOperation(
       case "staffCartRecovery":
         return growth.recoverySummary();
       case "staffSupportTickets":
-        return { items: await growth.tickets(null) };
+        return { items: await growth.tickets(null,parse(z.enum(["all","customer","delivery"]),args.audience??"all")) };
       case "replyStaffSupportTicket": {
         const input = parse(TicketReply, args.input);
         return {

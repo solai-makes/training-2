@@ -8,14 +8,231 @@
 @media(max-width:660px){#solai-room-model .sr-layout{grid-template-columns:1fr;padding:0 16px 18px;gap:14px}#solai-room-model .sr-top{padding:14px 16px}#solai-room-model .sr-intro{padding:22px 16px 18px}#solai-room-model .sr-meta{display:none}#solai-room-model .sr-panel{padding:18px}#solai-room-model .sr-category{margin-top:14px}#solai-room-model .sr-description{min-height:0}#solai-room-model .sr-collection{margin-top:16px;padding-top:16px}#solai-room-model h2{font-size:27px}#solai-room-model .sr-items{padding:0 16px 18px}#solai-room-model .sr-items-heading{padding-left:16px}#solai-room-model .sr-hot{width:40px;height:40px}}
 
 #solai-room-model .sr-layout{align-items:start;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr)}#solai-room-model .sr-scene{aspect-ratio:1.3}#solai-room-model .sr-panel{gap:12px;padding:22px}#solai-room-model .sr-price{margin:14px 0}#solai-room-model .sr-category{margin-top:8px}#solai-room-model .sr-description{min-height:0}#solai-room-model .sr-selection{margin:0;min-height:0}#solai-room-model .sr-pot{right:2%;width:10%}#solai-room-model .sr-plant{right:1%;width:10%}#solai-room-model .sr-headphones{right:13%;top:42%}#solai-room-model .sr-speaker{position:absolute;left:45%;top:12%;width:10%;height:13%;background:repeating-radial-gradient(circle at 50% 60%,#414f62 0 4px,#778ba5 5px 7px);border:5px solid #9c845c;border-radius:5px}#solai-room-model .sr-organizer{position:absolute;left:65%;top:52%;width:10%;height:5%;background:#a99165;border:3px solid #c6b18a;border-radius:3px}#solai-room-model .sr-room-thumb{height:120px;border-radius:12px;overflow:hidden;background:light-dark(#e9edf2,#202327);display:grid;place-items:center}#solai-room-model .sr-room-thumb svg{height:100%;max-width:100%}#solai-room-model .sr-room-details{border:1px solid var(--sr-line);background:transparent;color:var(--sr-ink);padding:10px;border-radius:9px}#solai-room-model .sr-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 26px 26px}#solai-room-model .sr-product-card{background:var(--sr-card);border:1px solid var(--sr-line);padding:14px;border-radius:14px;display:flex;flex-direction:column;gap:10px;min-width:0}#solai-room-model .sr-product-card h4{font:600 14px/1.4 system-ui;margin:0;overflow-wrap:anywhere}#solai-room-model .sr-product-card small{font-size:12px;color:var(--sr-muted)}#solai-room-model .sr-product-card button{border:1px solid var(--sr-line);background:var(--sr-card);color:var(--sr-ink);padding:9px;border-radius:8px}#solai-room-model button:disabled{opacity:.5;cursor:not-allowed}#solai-room-model .sr-product-card strong{margin-top:auto}#solai-room-model .sr-items-heading{font-size:19px;color:var(--sr-ink);font-weight:600}#solai-room-model .sr-hot{font:600 12px system-ui} @media(max-width:800px){#solai-room-model .sr-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:660px){#solai-room-model .sr-layout{grid-template-columns:1fr}#solai-room-model .sr-product-grid{padding:0 16px 18px;gap:10px}}
-#solai-room-model .sr-shelf{width:50%}#solai-room-model .sr-headphone-stand{position:absolute;left:81%;top:46%;height:11%;width:1%;background:#3e4b5d}#solai-room-model .sr-headphone-stand:after{content:"";position:absolute;bottom:0;left:-18px;width:40px;height:4px;border-radius:50%;background:#3e4b5d}</style>
+#solai-room-model .sr-shelf{width:50%}#solai-room-model .sr-headphone-stand{position:absolute;left:81%;top:46%;height:11%;width:1%;background:#3e4b5d}#solai-room-model .sr-headphone-stand:after{content:"";position:absolute;bottom:0;left:-18px;width:40px;height:4px;border-radius:50%;background:#3e4b5d}
+/* Room composition: objects sit on shared shelf, desk and floor baselines. */
+#solai-room-model .sr-scene{aspect-ratio:1.3}
+#solai-room-model .sr-wall{inset:0 0 27%}
+#solai-room-model .sr-floor{inset:73% 0 0}
+#solai-room-model .sr-window{left:7%;top:12%;width:27%;height:35%;border-width:clamp(4px,.7vw,9px)}
+#solai-room-model .sr-sunlight{left:4%;top:47%;width:45%;height:32%;opacity:.65}
+#solai-room-model .sr-shelf{left:42%;right:auto;top:27%;width:39%;height:2.5%}
+#solai-room-model .sr-speaker{left:45%;top:14%;width:9%;height:13%}
+#solai-room-model .sr-books{left:61%;right:auto;top:14%;width:15%;height:13%;gap:5%}
+#solai-room-model .sr-books i{width:28%}
+#solai-room-model .sr-clock{right:7%;top:13%;width:9%}
+#solai-room-model .sr-desk{left:12%;top:59%;width:71%;height:3.5%}
+#solai-room-model .sr-leg{top:62.5%;height:24%}
+#solai-room-model .sr-leg.left{left:16%}
+#solai-room-model .sr-leg.right{left:77%}
+#solai-room-model .sr-monitor{left:35%;top:33%;width:31%;height:22%;border-width:clamp(3px,.55vw,7px)}
+#solai-room-model .sr-stand{left:49%;top:55%;width:3%;height:3%}
+#solai-room-model .sr-stand:after{content:'';position:absolute;left:-100%;bottom:0;width:300%;height:16%;border-radius:50%;background:#24272a}
+#solai-room-model .sr-keyboard{left:37%;top:57%;width:26%;height:2.5%;transform:skew(-12deg)}
+#solai-room-model .sr-lamp-shade{left:17%;top:35%;width:17%;height:9%}
+#solai-room-model .sr-lamp-pole{left:24%;top:43%;width:1.1%;height:14.5%;transform:rotate(8deg)}
+#solai-room-model .sr-lamp-base{left:19%;top:57%;width:11%;height:2%}
+#solai-room-model .sr-organizer{left:66%;top:55%;width:10%;height:4%}
+#solai-room-model .sr-headphone-stand{left:81.5%;top:49%;height:10%;width:.8%}
+#solai-room-model .sr-headphone-stand:after{left:-180%;width:460%;height:4%}
+#solai-room-model .sr-headphones{left:77%;right:auto;top:44%;width:9%;height:12%;transform:rotate(0deg);border-width:clamp(3px,.5vw,6px)}
+#solai-room-model .sr-headphones:before,#solai-room-model .sr-headphones:after{width:18%;height:40%;top:48%}
+#solai-room-model .sr-headphones:before{left:-18%}#solai-room-model .sr-headphones:after{right:-18%}
+#solai-room-model .sr-pot{right:5%;bottom:14%;width:11%;height:13%}
+#solai-room-model .sr-plant{right:3%;bottom:27%;width:7%;height:23%;transform:rotate(5deg)}
+#solai-room-model .sr-chair{left:44%;top:67%;width:20%;height:20%;transform:rotate(-3deg)}
+#solai-room-model .sr-chair:after{height:13%;border-left-width:clamp(3px,.4vw,6px)}
+#solai-room-model .sr-rug{left:23%;bottom:5%;width:60%;height:21%;transform:rotate(-6deg)}
+#solai-room-model .sr-hot{width:clamp(28px,4.5vw,36px);height:clamp(28px,4.5vw,36px);border-width:3px;box-shadow:0 0 0 4px #ffffff28;cursor:pointer}
+#solai-room-model .sr-hot span{font-size:clamp(12px,1.6vw,17px);font-weight:650}
+#solai-room-model .sr-hot:focus-visible{outline:3px solid #77aaff;outline-offset:5px}
+#solai-room-model .sr-scene-label{max-width:70%;font-size:clamp(8px,1vw,11px)}
+@media(max-width:420px){#solai-room-model .sr-layout{padding-left:10px;padding-right:10px}#solai-room-model .sr-scene-label{left:10px;top:10px;padding:4px 7px}#solai-room-model .sr-caption{font-size:9px;bottom:9px;left:10px}.sr-hot{touch-action:manipulation}}
+
+#solai-room-model .sr-room-controls{padding:0 26px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}#solai-room-model .sr-room-controls button,#solai-room-model .sr-room-picks button{border:1px solid var(--sr-line);background:var(--sr-card);color:var(--sr-ink);padding:9px 13px;border-radius:10px;font-size:12px;cursor:pointer}#solai-room-model .sr-room-controls button[aria-pressed=true],#solai-room-model .sr-room-picks button[aria-pressed=true]{background:#397de0;color:white;border-color:#397de0}#solai-room-model .sr-room-controls p{width:100%;font-size:12px;color:var(--sr-muted)}#solai-room-model .sr-view-toggle,#solai-room-model .sr-three-actions{display:flex;gap:8px}#solai-room-model [hidden]{display:none!important}#solai-room-model .sr-scene3d{aspect-ratio:1.3;min-height:280px;overflow:hidden;border:1px solid var(--sr-line);border-radius:16px;background:#e7edf5;position:relative}#solai-room-model .sr-scene3d canvas{display:block;width:100%;height:100%;touch-action:none}#solai-room-model .sr-room-picks{display:flex;flex-wrap:wrap;gap:8px;padding:0 26px 24px}#solai-room-model .sr-room-controls button:focus-visible,#solai-room-model .sr-room-picks button:focus-visible,#solai-room-model canvas:focus-visible{outline:3px solid #75aaff;outline-offset:3px}@media(max-width:660px){#solai-room-model .sr-room-controls,#solai-room-model .sr-room-picks{padding-left:16px;padding-right:16px}}
+
+#solai-room-model .sr-3d-markers{position:absolute;inset:0;pointer-events:none;overflow:hidden}#solai-room-model .sr-3d-marker{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 10px #13243d55;background:#243b5c;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;padding:0;cursor:pointer;pointer-events:auto;touch-action:manipulation}#solai-room-model .sr-3d-marker[aria-pressed=true]{background:#397de0;box-shadow:0 0 0 5px #397de033}#solai-room-model .sr-3d-marker:hover{background:#397de0}#solai-room-model .sr-3d-marker:focus-visible{outline:3px solid #75aaff;outline-offset:4px}
+
+#solai-room-model .sr-three-actions{flex-wrap:wrap}#solai-room-model.sr-fullscreen{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;margin:0;padding:18px 0;background:var(--sr-bg);border-radius:0;z-index:10000;overflow:auto;overscroll-behavior:contain}#solai-room-model.sr-fullscreen .sr-intro,#solai-room-model.sr-fullscreen .sr-product-grid,#solai-room-model.sr-fullscreen .sr-items-heading{display:none}#solai-room-model.sr-fullscreen .sr-layout{grid-template-columns:minmax(0,1fr) 300px;align-items:stretch;padding-bottom:12px}#solai-room-model.sr-fullscreen .sr-scene3d,#solai-room-model.sr-fullscreen .sr-scene{height:calc(100dvh - 190px);min-height:320px;aspect-ratio:auto}#solai-room-model.sr-fullscreen .sr-panel{max-height:calc(100dvh - 190px);overflow:auto}#solai-room-model.sr-fullscreen .sr-room-controls{padding-bottom:12px}#solai-room-model.sr-fullscreen .sr-room-picks{padding-bottom:12px}@media(max-width:760px){#solai-room-model.sr-fullscreen .sr-layout{grid-template-columns:1fr}#solai-room-model.sr-fullscreen .sr-scene3d,#solai-room-model.sr-fullscreen .sr-scene{height:55dvh;min-height:280px}#solai-room-model.sr-fullscreen .sr-panel{max-height:none}}
+
+/* Fullscreen is a viewport workspace: the viewer uses the space left by the controls. */
+#solai-room-model.sr-fullscreen{
+ display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;
+ gap:8px;height:100dvh;max-height:100dvh;min-height:0;
+ padding:12px 0;overflow:hidden;overscroll-behavior:none;
+}
+#solai-room-model.sr-fullscreen .sr-top,
+#solai-room-model.sr-fullscreen .sr-intro,
+#solai-room-model.sr-fullscreen .sr-product-grid,
+#solai-room-model.sr-fullscreen .sr-items-heading{display:none}
+#solai-room-model.sr-fullscreen .sr-room-controls{
+ grid-row:1;padding:0 16px;gap:7px;margin:0;min-width:0;
+}
+#solai-room-model.sr-fullscreen .sr-room-controls button{padding:7px 10px;font-size:11px}
+#solai-room-model.sr-fullscreen .sr-room-controls p{font-size:11px;line-height:1.4}
+#solai-room-model.sr-fullscreen .sr-view-toggle,
+#solai-room-model.sr-fullscreen .sr-three-actions{gap:6px;flex-wrap:wrap;min-width:0}
+#solai-room-model.sr-fullscreen .sr-bundle-host{grid-row:2;padding:0 16px!important;min-width:0}
+#solai-room-model.sr-fullscreen .room-bundle-entry{margin:0;gap:8px}
+#solai-room-model.sr-fullscreen .room-bundle-entry>button{padding:8px 12px;font-size:11px}
+#solai-room-model.sr-fullscreen .room-bundle-entry>small{display:none}
+#solai-room-model.sr-fullscreen .sr-layout{
+ grid-row:3;grid-template-columns:minmax(0,1fr) clamp(240px,21vw,300px);
+ grid-template-rows:minmax(0,1fr);align-items:stretch;
+ height:100%;min-height:0;min-width:0;padding:0 16px;gap:14px;overflow:hidden;
+}
+#solai-room-model.sr-fullscreen .sr-scene3d,
+#solai-room-model.sr-fullscreen .sr-scene{
+ height:100%;max-height:100%;min-height:0;min-width:0;aspect-ratio:auto;
+}
+#solai-room-model.sr-fullscreen .sr-panel{
+ height:100%;max-height:100%;min-height:0;overflow:hidden;padding:16px;gap:8px;
+}
+#solai-room-model.sr-fullscreen .sr-room-thumb{height:clamp(50px,12dvh,120px);flex-shrink:1;min-height:40px}
+#solai-room-model.sr-fullscreen .sr-category{margin-top:0;font-size:10px;line-height:1.4}
+#solai-room-model.sr-fullscreen .sr-selected{font-size:10px;line-height:1.3}
+#solai-room-model.sr-fullscreen .sr-panel h3{font-size:clamp(16px,1.5vw,21px);margin:5px 0 7px;line-height:1.25}
+#solai-room-model.sr-fullscreen .sr-description{min-height:0;font-size:11px;line-height:1.4}
+#solai-room-model.sr-fullscreen .sr-price{font-size:24px;line-height:1.3;margin:9px 0 6px}
+#solai-room-model.sr-fullscreen .sr-add,
+#solai-room-model.sr-fullscreen .sr-room-details{padding:10px;font-size:12px;flex-shrink:0}
+#solai-room-model.sr-fullscreen .sr-preview-note{font-size:10px;line-height:1.4;margin-top:4px}
+#solai-room-model.sr-fullscreen .sr-selection:empty{display:none}
+#solai-room-model.sr-fullscreen .sr-room-picks{
+ grid-row:4;padding:0 16px;gap:6px;margin:0;min-width:0;align-content:start;
+}
+#solai-room-model.sr-fullscreen .sr-room-picks button{font-size:10px;padding:6px 9px}
+@media(max-width:760px){
+ #solai-room-model.sr-fullscreen{padding:8px 0;gap:6px}
+ #solai-room-model.sr-fullscreen .sr-room-controls,
+ #solai-room-model.sr-fullscreen .sr-room-picks{padding-left:10px;padding-right:10px}
+ #solai-room-model.sr-fullscreen .sr-bundle-host{padding:0 10px!important}
+ #solai-room-model.sr-fullscreen .sr-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:0 10px;gap:8px}
+ #solai-room-model.sr-fullscreen .sr-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,32%);grid-template-rows:auto auto;gap:5px 10px;padding:10px 12px;height:auto;max-height:none;align-items:center}
+ #solai-room-model.sr-fullscreen .sr-panel>.sr-selected,
+ #solai-room-model.sr-fullscreen .sr-panel>.sr-room-thumb,
+ #solai-room-model.sr-fullscreen .sr-panel .sr-category,
+ #solai-room-model.sr-fullscreen .sr-panel>.sr-preview-note,
+ #solai-room-model.sr-fullscreen .sr-panel>.sr-selection{display:none}
+ #solai-room-model.sr-fullscreen .sr-panel>div[aria-live]{grid-column:1;grid-row:1/3;min-width:0}
+ #solai-room-model.sr-fullscreen .sr-panel h3{font-size:14px;margin:0 0 3px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #solai-room-model.sr-fullscreen .sr-price{font-size:19px;margin:3px 0 0}
+ #solai-room-model.sr-fullscreen .sr-description{font-size:10px}
+ #solai-room-model.sr-fullscreen .sr-add{grid-column:2;grid-row:1;font-size:10px;padding:8px}
+ #solai-room-model.sr-fullscreen .sr-room-details{grid-column:2;grid-row:2;font-size:10px;padding:7px}
+}
+@media(max-height:580px) and (min-width:761px){
+ #solai-room-model.sr-fullscreen .sr-room-thumb,
+ #solai-room-model.sr-fullscreen .sr-selected,
+ #solai-room-model.sr-fullscreen .sr-category,
+ #solai-room-model.sr-fullscreen .sr-preview-note{display:none}
+ #solai-room-model.sr-fullscreen .sr-panel{padding:12px;gap:6px}
+ #solai-room-model.sr-fullscreen .sr-panel h3{font-size:16px;line-height:1.2;margin:0 0 5px}
+ #solai-room-model.sr-fullscreen .sr-price{font-size:21px;margin:6px 0}
+ #solai-room-model.sr-fullscreen .sr-room-controls p{display:none}
+}
+
+
+/* A complete connected office chair: back, seat, support and wheeled base. */
+#solai-room-model .sr-chair{position:absolute;left:43%;top:64%;width:21%;height:30%;border:0;background:none;border-radius:0;box-shadow:none;transform:rotate(-3deg);z-index:3}
+#solai-room-model .sr-chair:after,#solai-room-model .sr-chair:before{content:none}
+#solai-room-model .sr-chair>span{position:absolute;display:block;box-sizing:border-box}
+#solai-room-model .sr-chair-back{left:11%;top:0;width:78%;height:58%;background:linear-gradient(135deg,#6c8099,#526780);border:clamp(2px,.35vw,5px) solid #40516a;border-radius:22% 22% 12% 12%;box-shadow:inset 0 2px 2px #ffffff20;z-index:3}
+#solai-room-model .sr-chair-seat{left:2%;top:53%;width:96%;height:18%;background:linear-gradient(#7f94b0,#556c8b);border:clamp(2px,.3vw,4px) solid #40516a;border-radius:28% 28% 23% 23%;box-shadow:0 4px 0 #35465b;z-index:4}
+#solai-room-model .sr-chair-arm{top:42%;width:20%;height:7%;background:#31445b;border-radius:8px;z-index:5}
+#solai-room-model .sr-chair-arm.left{left:-3%}#solai-room-model .sr-chair-arm.right{right:-3%}
+#solai-room-model .sr-chair-arm:after{content:'';position:absolute;top:65%;left:36%;width:24%;height:230%;background:#3b5069;border-radius:3px}
+#solai-room-model .sr-chair-stem{top:68%;left:47%;width:6%;height:20%;background:linear-gradient(90deg,#283d54,#7e91a5,#31475e);z-index:2}
+#solai-room-model .sr-chair-base{left:16%;top:85%;width:68%;height:5%;border-radius:5px;background:#3e536c;z-index:2}
+#solai-room-model .sr-chair-base:before,#solai-room-model .sr-chair-base:after{content:'';position:absolute;left:20%;top:0;width:63%;height:100%;background:#3e536c;border-radius:4px;transform-origin:50% 50%}
+#solai-room-model .sr-chair-base:before{transform:rotate(20deg)}#solai-room-model .sr-chair-base:after{transform:rotate(-20deg)}
+#solai-room-model .sr-chair-wheel{top:88%;width:10%;height:8%;border:2px solid #25364a;border-radius:40%;background:#1b2a3c;z-index:3}
+#solai-room-model .sr-chair-wheel.left{left:13%}#solai-room-model .sr-chair-wheel.right{right:13%}
+
+
+/* The illustration uses one drawing coordinate system, including the product markers. */
+#solai-room-model .sr-scene{container-type:size;display:grid;place-items:center;aspect-ratio:64/45;background:light-dark(#e8edf1,#344559);isolation:isolate}
+#solai-room-model .sr-illustration-stage{position:relative;aspect-ratio:64/45;width:min(100cqw,142.222cqh);max-width:100%;max-height:100%;isolation:isolate}
+#solai-room-model .sr-illustration-art{display:block;width:100%;height:100%;--room-wall-start:light-dark(#e8edf1,#41546a);--room-wall-end:light-dark(#d4dce5,#293340);--room-floor-start:light-dark(#cfbda0,#665c49);--room-floor-end:light-dark(#e7d8bc,#7b6a4f)}
+#solai-room-model .sr-illustration-stage .sr-hot{width:clamp(24px,3.3cqw,36px);height:clamp(24px,3.3cqw,36px);border:3px solid #ffffffb0;z-index:5;font-size:12px;box-shadow:0 0 0 3px #ffffff24}
+#solai-room-model .sr-illustration-stage .sr-hot span{font-size:clamp(10px,1.3cqw,14px);line-height:1;font-weight:650}
+#solai-room-model .sr-illustration-stage .sr-hot[aria-pressed=true]{background:#397de0;color:white;box-shadow:0 0 0 4px #397de033}
+#solai-room-model .sr-illustration-stage .sr-scene-label{top:12px;left:14px;max-width:66%;font-size:clamp(8px,1cqw,11px);line-height:1.5;padding:5px 9px;z-index:6}
+#solai-room-model .sr-illustration-stage .sr-caption{left:14px;bottom:10px;font-size:clamp(8px,.9cqw,10px);line-height:1.5;z-index:6}
+
+</style>
 
 <div class="sr-intro"><div class="sr-eyebrow">Good spaces. Better everyday.</div><h2>A little corner. All your own.</h2><p class="sr-sub">Explore the room. Pick the pieces you love.</p></div>
-<div class="sr-layout"><div class="sr-scene" role="group" aria-label="Home office illustration with eight shoppable products"><div class="sr-wall"></div><div class="sr-floor"></div><div class="sr-window"></div><div class="sr-sunlight"></div><div class="sr-shelf"></div><div class="sr-books"><i></i><i></i><i></i></div><div class="sr-clock"></div><div class="sr-speaker"></div><div class="sr-organizer"></div><div class="sr-rug"></div><div class="sr-leg left"></div><div class="sr-leg right"></div><div class="sr-desk"></div><div class="sr-monitor"></div><div class="sr-stand"></div><div class="sr-keyboard"></div><div class="sr-lamp-base"></div><div class="sr-lamp-pole"></div><div class="sr-lamp-shade"></div><div class="sr-headphone-stand"></div><div class="sr-headphones"></div><div class="sr-chair"></div><div class="sr-pot"></div><div class="sr-plant"><i></i><i></i><i></i></div><span class="sr-scene-label">The everyday workspace</span>
-<button type="button" class="sr-hot cursor-interaction" data-product="lamp" style="left:25%;top:36%" aria-label="View Warm Oak Bedside Lamp" aria-pressed="true"><span>+</span></button>
-<button type="button" class="sr-hot cursor-interaction" data-product="keyboard" style="left:48%;top:57%" aria-label="View Mechanical Desk Keyboard" aria-pressed="false"><span>+</span></button>
-<button type="button" class="sr-hot cursor-interaction" data-product="headphones" style="left:81%;top:46%" aria-label="View Focus Noise-Cancelling Headphones" aria-pressed="false"><span>+</span></button>
-<button type="button" class="sr-hot cursor-interaction" data-product="pot" style="left:94%;top:72%" aria-label="View Ceramic Plant Pot" aria-pressed="false"><span>+</span></button>
-<button type="button" class="sr-hot cursor-interaction" data-product="rug" style="left:28%;top:86%" aria-label="View Soft Woven Rug" aria-pressed="false"><span>+</span></button><button type="button" class="sr-hot" data-product="clock" style="left:86%;top:14%" aria-label="View wall clock"><span>6</span></button><button type="button" class="sr-hot" data-product="speaker" style="left:50%;top:19%" aria-label="View speaker"><span>7</span></button><button type="button" class="sr-hot" data-product="organizer" style="left:69%;top:56%" aria-label="View desk organizer"><span>8</span></button><span class="sr-caption">8 shoppable pieces</span></div>
+<div class="sr-room-controls"><div class="sr-view-toggle" role="group" aria-label="Room view"><button type="button" data-room-flat aria-pressed="true">Illustration</button><button type="button" data-room-three aria-pressed="false">3D room</button></div><div class="sr-three-actions" hidden><button type="button" data-room-rotate aria-pressed="false">Auto-rotate</button><button type="button" data-room-left aria-label="Rotate room left 30 degrees">↶ Rotate left</button><button type="button" data-room-right aria-label="Rotate room right 30 degrees">Rotate right ↷</button><button type="button" data-room-reset>Reset view</button></div><button type="button" data-room-fullscreen aria-expanded="false">Full screen</button><p data-room-status role="status">Choose 3D room to rotate and explore.</p></div><div class="sr-layout"><div class="sr-scene3d" data-room-canvas hidden></div><div class="sr-scene" role="group" aria-label="Home office illustration with eight shoppable products"><div class="sr-illustration-stage"><svg class="sr-illustration-art" viewBox="0 0 1024 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Home office illustration">
+<defs>
+ <linearGradient id="sr2-wall" x2="1" y2="1"><stop stop-color="var(--room-wall-start,#e8edf1)"/><stop offset="1" stop-color="var(--room-wall-end,#d4dce5)"/></linearGradient>
+ <linearGradient id="sr2-floor" x2="1" y2="1"><stop stop-color="var(--room-floor-start,#cfbda0)"/><stop offset="1" stop-color="var(--room-floor-end,#e7d8bc)"/></linearGradient>
+ <linearGradient id="sr2-wood" x2="0" y2="1"><stop stop-color="#c9ab7b"/><stop offset="1" stop-color="#a28456"/></linearGradient>
+ <linearGradient id="sr2-screen" x2="1" y2="1"><stop stop-color="#8eaac2"/><stop offset=".52" stop-color="#8eaac2"/><stop offset=".53" stop-color="#cad4df"/><stop offset="1" stop-color="#5d7b9b"/></linearGradient>
+ <linearGradient id="sr2-seat" x2="0" y2="1"><stop stop-color="#8ca5c2"/><stop offset="1" stop-color="#526b8c"/></linearGradient>
+ <filter id="sr2-shadow" x="-.25" y="-.25" width="1.5" height="1.8"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#1b2a3e" flood-opacity=".17"/></filter>
+</defs>
+<path fill="url(#sr2-wall)" d="M0 0h1024v510H0z"/>
+<path fill="url(#sr2-floor)" d="M0 510h1024v210H0z"/>
+<g stroke="#a28d7028" stroke-width="1"><path d="M80 510v210m100-210v210m100-210v210m100-210v210m100-210v210m100-210v210m100-210v210m100-210v210m100-210v210"/></g>
+<path fill="#fff5c11c" d="M85 260h240l-73 340H0z"/>
+<!-- Window: one frame, continuous mullions. -->
+<rect x="70" y="80" width="260" height="250" fill="#f7f4eb" filter="url(#sr2-shadow)"/>
+<rect x="78" y="88" width="244" height="234" fill="#b9cbdc"/>
+<path d="M200 85v240M75 202h250" stroke="#f7f4eb" stroke-width="6"/>
+<path d="M93 96h94v96H93zM211 212h99v98h-99z" fill="#ffffff15"/>
+<!-- Shelf, books, speaker, and clock. -->
+<rect x="450" y="195" width="405" height="13" rx="2" fill="url(#sr2-wood)" filter="url(#sr2-shadow)"/>
+<rect x="477" y="113" width="69" height="82" rx="5" fill="#ae926b"/>
+<rect x="482" y="118" width="59" height="72" rx="4" fill="#3d526c"/>
+<circle cx="512" cy="162" r="22" fill="#1f3045" stroke="#7895b3" stroke-width="5"/><circle cx="512" cy="162" r="11" fill="#314b69"/>
+<circle cx="512" cy="129" r="5" fill="#20354d"/>
+<g stroke-width="3"><rect x="621" y="122" width="30" height="73" fill="#7693b4" stroke="#8ca5be"/><rect x="657" y="136" width="29" height="59" fill="#c5ad7f" stroke="#d4bf95"/><rect x="693" y="129" width="29" height="66" fill="#a7aaa3" stroke="#b9bbb5"/></g>
+<circle cx="920" cy="135" r="44" fill="#f5eddb" stroke="#ae9870" stroke-width="4"/>
+<path d="M920 107v29l24 13" fill="none" stroke="#435874" stroke-width="2.5" stroke-linecap="round"/>
+<!-- Floor rug, chair ground shadow, and desk legs. -->
+<ellipse cx="537" cy="632" rx="315" ry="63" transform="rotate(-4 537 632)" fill="#c0bea4"/>
+<g stroke="#e6dfc64d" stroke-width="2"><path d="M281 614l489-27m-519 40l565-29m-569 43l584-32m-578 45l570-31m-535 42l500-26m-440 37l355-19"/></g>
+<ellipse cx="592" cy="671" rx="110" ry="14" fill="#3347601c"/>
+<path d="M159 440h21v185h-21zM776 440h21v185h-21z" fill="#947b55"/>
+<!-- Monitor and its connected stand. -->
+<rect x="370" y="259" width="302" height="166" rx="7" fill="#23364b"/>
+<rect x="377" y="266" width="288" height="151" rx="2" fill="url(#sr2-screen)"/>
+<path d="M509 421h24v16h-24z" fill="#354a64"/>
+<ellipse cx="521" cy="439" rx="43" ry="5" fill="#354a64"/>
+<!-- Desk surface and a lamp supported on that surface. -->
+<rect x="122" y="439" width="700" height="20" rx="4" fill="url(#sr2-wood)" filter="url(#sr2-shadow)"/>
+<ellipse cx="241" cy="433" rx="50" ry="5" fill="#aa9168"/>
+<path d="M235 433l15-111h10l-15 111z" fill="#aa9168"/>
+<path d="M214 275h53l47 54H173z" fill="#e3c277"/>
+<path d="M214 275h53l13 54h-74z" fill="#f4d58d" opacity=".4"/>
+<!-- Keyboard and desk organizer. -->
+<path d="M411 428h225l-7 12H405z" fill="#d8e2eb" stroke="#98aabd" stroke-width="2"/>
+<g stroke="#f9f8ef" stroke-width="6"><path d="M417 431h210"/></g>
+<path d="M432 427l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12m19-12l-3 12" stroke="#a4b4c4" stroke-width="2"/>
+<rect x="696" y="414" width="73" height="24" rx="2" fill="#b39a6e" stroke="#d4c298" stroke-width="2"/><path d="M719 416v21m24-21v21" stroke="#8f794f" stroke-width="2"/>
+<!-- Headphones: aligned band, earcups, stand and base. -->
+<path d="M795 361v72" stroke="#465c78" stroke-width="6"/>
+<ellipse cx="795" cy="435" rx="24" ry="3" fill="#465c78"/>
+<path d="M753 357v-12a42 42 0 0184 0v12" fill="none" stroke="#26384d" stroke-width="7"/>
+<rect x="744" y="345" width="17" height="33" rx="5" fill="#6e87a6"/>
+<rect x="829" y="345" width="17" height="33" rx="5" fill="#6e87a6"/>
+<!-- Complete office chair, with uninterrupted connections down to the wheels. -->
+<g filter="url(#sr2-shadow)">
+ <path d="M519 482q0-22 24-25h94q24 3 24 25v91H519z" fill="url(#sr2-seat)" stroke="#405774" stroke-width="5"/>
+ <path d="M531 478q57-12 117 0" fill="none" stroke="#b1c5dc" stroke-opacity=".45" stroke-width="2"/>
+ <path d="M512 554v31m157-31v31" stroke="#3e536d" stroke-width="8"/>
+ <path d="M501 552h26m129 0h26" stroke="#2a3f56" stroke-width="10" stroke-linecap="round"/>
+ <path d="M513 568h153q12 0 15 13v10q-84 14-181 0v-10q2-13 13-13z" fill="#7895b6" stroke="#405774" stroke-width="4"/>
+ <path d="M585 592h12v57h-12z" fill="#7f94ab" stroke="#3e536d" stroke-width="2"/>
+ <path d="M591 645l-72 15m72-15l73 15m-73-15v29" stroke="#344d68" stroke-width="8" stroke-linecap="round"/>
+ <rect x="507" y="656" width="22" height="14" rx="5" fill="#22384e"/><rect x="654" y="656" width="22" height="14" rx="5" fill="#22384e"/><rect x="580" y="670" width="22" height="14" rx="5" fill="#22384e"/>
+</g>
+<!-- Planter and leaves stay on the right, clear of the desk and chair. -->
+<path d="M939 532l12-190" stroke="#7895a3" stroke-width="3"/>
+<path d="M944 434q-59-4-72-43q52 0 72 43z" fill="#6f89a9"/><path d="M947 397q48 0 67-39q-50 0-67 39z" fill="#7d98b6"/><path d="M940 495q51 0 68-37q-51 0-68 37z" fill="#6f89a9"/>
+<path d="M899 526h84v95q-2 13-15 13h-54q-13 0-15-13z" fill="#c79770"/>
+<path d="M899 526h84v8h-84z" fill="#d5ac89"/>
+</svg>
+<span class="sr-scene-label">The everyday workspace</span><button type="button" class="sr-hot cursor-interaction" data-product="lamp" style="left:23.340%;top:41.667%" aria-label="View Warm Oak Bedside Lamp" aria-pressed="true"><span>1</span></button><button type="button" class="sr-hot cursor-interaction" data-product="keyboard" style="left:50.977%;top:60.417%" aria-label="View Mechanical Desk Keyboard" aria-pressed="false"><span>2</span></button><button type="button" class="sr-hot cursor-interaction" data-product="headphones" style="left:77.637%;top:48.611%" aria-label="View Focus Noise-Cancelling Headphones" aria-pressed="false"><span>3</span></button><button type="button" class="sr-hot cursor-interaction" data-product="pot" style="left:91.797%;top:80.556%" aria-label="View Ceramic Plant Pot" aria-pressed="false"><span>4</span></button><button type="button" class="sr-hot cursor-interaction" data-product="rug" style="left:35.645%;top:89.583%" aria-label="View Soft Woven Rug" aria-pressed="false"><span>5</span></button><button type="button" class="sr-hot cursor-interaction" data-product="clock" style="left:89.844%;top:18.750%" aria-label="View wall clock" aria-pressed="false"><span>6</span></button><button type="button" class="sr-hot cursor-interaction" data-product="speaker" style="left:50.000%;top:22.222%" aria-label="View speaker" aria-pressed="false"><span>7</span></button><button type="button" class="sr-hot cursor-interaction" data-product="organizer" style="left:71.289%;top:58.056%" aria-label="View desk organizer" aria-pressed="false"><span>8</span></button><span class="sr-caption">8 shoppable pieces</span></div></div>
 <aside class="sr-panel" aria-label="Selected room product"><div class="sr-selected">Discover this piece</div><div class="sr-room-thumb" data-thumbnail></div><div aria-live="polite"><div class="sr-category" data-category>Home & living</div><h3 data-name>Warm Oak Bedside Lamp</h3><p class="sr-description" data-description>A warm pool of light for your reading, planning, and winding down.</p><div class="sr-price" data-price>¥5,400</div></div><button type="button" class="sr-add cursor-interaction" data-add><i data-lucide="plus" aria-hidden="true"></i><span data-add-label>Add to room bag</span></button><button type="button" class="sr-room-details" data-details>View product details</button><p class="sr-preview-note">Prices and availability from the store catalog</p><p class="sr-selection" data-message role="status"></p></aside></div>
-<div class="sr-items-heading">Complete the room</div><div class="sr-product-grid" data-products></div></div>
+<div class="sr-room-picks" aria-label="Select a room product"><button type="button" data-product="lamp">1 · Lamp</button><button type="button" data-product="keyboard">2 · Keyboard</button><button type="button" data-product="headphones">3 · Headphones</button><button type="button" data-product="pot">4 · Plant pot</button><button type="button" data-product="rug">5 · Rug</button><button type="button" data-product="clock">6 · Clock</button><button type="button" data-product="speaker">7 · Speaker</button><button type="button" data-product="organizer">8 · Organizer</button></div><div class="sr-items-heading">Complete the room</div><div class="sr-product-grid" data-products></div></div>

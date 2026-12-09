@@ -98,3 +98,5 @@ test("dates and currency follow the selected UI locale", ()=>{
         language.value = previous;
     }
 });
+
+test('room, delivery and budget UI adapts to all four languages without changing user data',()=>{const previous=language.value;try{for(const lang of ['en','ta','ja','zh']){language.value=lang;for(const label of ['Added to cart','Setup added to cart','Build my room','Delivery support','Full screen','Driver name','Show actual sales']){if(lang==='en')assert.equal(t(label),label);else assert.notEqual(t(label),label,lang+': '+label);}if(lang!=='en'){assert.notEqual(t('40 pieces selected'),'40 pieces selected');assert.notEqual(t('Choose your Keyboard'),'Choose your Keyboard');assert.notEqual(t('2 recorded + 421 sample history'),'2 recorded + 421 sample history');}const raw=h('span',{translate:'no'},'Home');assert.equal(raw.children,'Home');const input=h('input',{value:'Name 123',placeholder:'Driver name'});assert.equal(input.props.value,'Name 123');}}finally{language.value=previous;}});

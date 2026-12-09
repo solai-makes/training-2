@@ -5,7 +5,7 @@ import {deliveryTimeline} from '../../api-contracts/src/delivery-timeline.ts';
 async function release(tx: Pick<typeof db,'$executeRaw'>){
  await tx.$executeRaw`UPDATE store_delivery_assignments a SET released_at=now() FROM orders o LEFT JOIN store_order_details d ON d.order_id=o.id WHERE a.order_id=o.id AND a.released_at IS NULL AND (o.status='cancelled' OR (o.status='confirmed' AND (d.payload->'tracking'->>'stage'='delivered')))`;
 }
-export async function deliveryPeople(){await release(db);return db.$queryRaw<Array<{id:string;name:string;code:string;sample:boolean;experienceYears:number|null;rating:number|null;onDuty:boolean;zones:string[];dispatchState:string|null;orderId:string|null}>>`SELECT p.id,p.name,p.code,p.sample,p.experience_years AS "experienceYears",p.rating,p.on_duty AS "onDuty",p.zones,CASE WHEN a.id IS NULL THEN NULL WHEN a.dispatched_at IS NULL THEN 'reserved' ELSE 'on_delivery' END AS "dispatchState",a.order_id AS "orderId" FROM store_delivery_people p LEFT JOIN store_delivery_assignments a ON a.person_id=p.id AND a.released_at IS NULL ORDER BY p.sample,p.name`;}
+export async function deliveryPeople(){await release(db);return db.$queryRaw<Array<{id:string;name:string;code:string;sample:boolean;experienceYears:number|null;rating:number|null;onDuty:boolean;zones:string[];vehicleType:string;profileDetails:Record<string,string>;completedOrders:number;dispatchState:string|null;orderId:string|null}>>`SELECT p.id,p.name,p.code,p.sample,p.experience_years AS "experienceYears",p.rating,p.on_duty AS "onDuty",p.zones,p.vehicle_type AS "vehicleType",p.profile_details AS "profileDetails",(SELECT count(DISTINCT done.order_id)::int FROM store_delivery_assignments done JOIN store_order_details details ON details.order_id=done.order_id WHERE done.person_id=p.id AND details.payload->'tracking'->>'stage'='delivered' AND details.payload->'deliveryPerson'->>'id'=p.id::text) AS "completedOrders",CASE WHEN a.id IS NULL THEN NULL WHEN a.dispatched_at IS NULL THEN 'reserved' ELSE 'on_delivery' END AS "dispatchState",a.order_id AS "orderId" FROM store_delivery_people p LEFT JOIN store_delivery_assignments a ON a.person_id=p.id AND a.released_at IS NULL ORDER BY p.sample,p.name`;}
 export async function addDeliveryPerson(name:string){return db.$queryRaw`INSERT INTO store_delivery_people(name,code) VALUES(${name},${'DP-'+crypto.randomUUID().slice(0,8).toUpperCase()}) RETURNING id,name,code,sample`;}
 export async function assignDeliveryPerson(orderId:string,personId:string){
  await db.$transaction(async tx=>{
@@ -28,18 +28,19 @@ export async function assignDeliveryPerson(orderId:string,personId:string){
   await tx.$executeRaw`UPDATE store_order_details SET payload=jsonb_set(payload,'{deliveryPerson}',${JSON.stringify({id:people[0].id,name:people[0].name,code:people[0].code,sample:people[0].sample,assignedAt:new Date().toISOString()})}::jsonb) WHERE order_id=${orderId}::uuid`;
  });
 }
-export async function completeFleetDelivery(orderId:string){
+export async function completeFleetDelivery(orderId:string,expectedPartnerId?:string){
  await db.$transaction(async tx=>{
   await tx.$executeRaw`SELECT pg_advisory_xact_lock(2026110216)`;
   const rows=await tx.$queryRaw<Array<{status:string;payload:any}>>`SELECT o.status,d.payload FROM orders o JOIN store_order_details d ON d.order_id=o.id WHERE o.id=${orderId}::uuid FOR UPDATE OF o,d`;
   if(!rows.length||rows[0].status!=='confirmed')throw new StoreError(409,'DELIVERY_CLOSED','This order has no active delivery.');
   const payload=rows[0].payload;
+  if(expectedPartnerId&&payload.deliveryPerson?.id!==expectedPartnerId)throw new StoreError(403,'PARTNER_ORDER','This order is not assigned to you.');
   if(["refunded","refund_pending","cancelled"].includes(payload.payment?.state))throw new StoreError(409,"PAYMENT_CLOSED","This payment has closed or is being refunded.");
   if(!payload.deliveryPerson)throw new StoreError(409,'NO_COURIER','Assign a delivery person first.');
   const prior=deliveryTimeline(payload.confirmedAt,payload.tracking);
   if(!prior)throw new StoreError(409,'DELIVERY_CLOSED','Delivery tracking is unavailable.');
-  const active=await tx.$queryRaw<Array<{dispatched_at:Date|null}>>`SELECT dispatched_at FROM store_delivery_assignments WHERE order_id=${orderId}::uuid AND released_at IS NULL FOR UPDATE`;
   if(prior.stage==='delivered')return;
+  const active=await tx.$queryRaw<Array<{dispatched_at:Date|null}>>`SELECT dispatched_at FROM store_delivery_assignments WHERE order_id=${orderId}::uuid AND released_at IS NULL FOR UPDATE`;
   if(prior.stage!=='out_for_delivery'||!active[0]?.dispatched_at)throw new StoreError(409,'NOT_DISPATCHED','Dispatch the parcel before confirming delivery.');
   const tracking={...prior,stage:'delivered',nextUpdateAt:null,history:[...prior.history,{stage:'delivered',at:new Date().toISOString()}]};
   await tx.$executeRaw`UPDATE store_order_details SET payload=jsonb_set(payload,'{tracking}',${JSON.stringify(tracking)}::jsonb) WHERE order_id=${orderId}::uuid`;
@@ -53,10 +54,16 @@ export async function updateDeliveryProfile(id:string,experienceYears:number|nul
  if(!count)throw new StoreError(404,'PERSON_NOT_FOUND','Delivery person not found.');
 }
 
+/** Caller holds the shared dispatch lock to serialize duty changes and assignments. */
+export async function assertCanGoOffDuty(tx:Pick<typeof db,'$queryRaw'|'$executeRaw'>,personId:string){
+ await release(tx);
+ const active=await tx.$queryRaw<Array<{order_id:string}>>`SELECT order_id FROM store_delivery_assignments WHERE person_id=${personId}::uuid AND released_at IS NULL LIMIT 1`;
+ if(active.length)throw new StoreError(409,'DRIVER_BUSY','Finish your current delivery or ask staff to release the assignment before going off duty.');
+}
 export async function updateDispatchSettings(id:string,onDuty:boolean,zones:string[]){
  const clean=[...new Set(zones.map(deliveryArea))];
  if(typeof onDuty!=='boolean'||clean.length>20||clean.some(zone=>!zone||zone.length>60))throw new StoreError(400,'INVALID_ZONES','Use up to 20 delivery cities, each 1–60 characters.');
- await db.$transaction(async tx=>{await tx.$executeRaw`SELECT pg_advisory_xact_lock(2026110216)`;const count=await tx.$executeRaw`UPDATE store_delivery_people SET on_duty=${onDuty},zones=${clean}::text[] WHERE id=${id}::uuid`;if(!count)throw new StoreError(404,'PERSON_NOT_FOUND','Delivery person not found.');});
+ await db.$transaction(async tx=>{await tx.$executeRaw`SELECT pg_advisory_xact_lock(2026110216)`;if(!onDuty)await assertCanGoOffDuty(tx,id);const count=await tx.$executeRaw`UPDATE store_delivery_people SET on_duty=${onDuty},zones=${clean}::text[] WHERE id=${id}::uuid`;if(!count)throw new StoreError(404,'PERSON_NOT_FOUND','Delivery person not found.');});
 }
 export async function suggestedDeliveryPerson(orderId:string){
  const rows=await db.$queryRaw<Array<{status:string;payload:any}>>`SELECT o.status,d.payload FROM orders o JOIN store_order_details d ON d.order_id=o.id WHERE o.id=${orderId}::uuid`;

@@ -64,6 +64,10 @@ import type { StockReport } from "./stock-chart.ts";
 import { stockCharts } from "./stock-chart.ts";
 
 import "../../../packages/ui/src/ui-repairs.css";
+import "./staff-reports.css";
+import "./staff-login.css";
+import "./staff-support.css";
+import "../../../packages/ui/src/theme-system.css";
 
 const icon = (name: string) =>
   h("span", { class: "icon", innerHTML: iconSvg(name) });
@@ -118,7 +122,7 @@ createApp({
       | "activity"
       | "prices"
       | "variants"
-      | "returns" | "support" | "targets" | "recovery" | "settings" | "staff"
+      | "returns" | "delivery-support" | "support" | "targets" | "recovery" | "settings" | "staff"
     >("overview");
     const orderSearch=ref(""),orderSearchApplied=ref("");
     function applyOrderSearch(){orderSearchApplied.value=orderSearch.value.trim();orderPage.value=1;void refresh();}
@@ -277,7 +281,7 @@ createApp({
           products.value = all;
           if(page.value==="inventory"&&growth.can("catalog:view")) void restock.load();
           if(["prices","variants","returns"].includes(page.value)) await shopping.refresh(page.value);
-          if(["support","targets","recovery"].includes(page.value)) await growth.load(page.value);
+          if(["delivery-support","support","targets","recovery"].includes(page.value)) await growth.load(page.value);
           orders.value = orderList.items;
           if(page.value==="orders"||page.value==="delivery-partners")void fleet.load();
           orderTotal.value = orderList.total;
@@ -348,7 +352,7 @@ createApp({
       if(target==="delivery-partners"||target==="orders")void fleet.load();
       if(target==="inventory") void restock.load();
       if(["prices","variants","returns"].includes(target)) void shopping.refresh(target);
-      if(["support","targets","recovery","settings","staff"].includes(target)) void growth.load(target);
+      if(["delivery-support","support","targets","recovery","settings","staff"].includes(target)) void growth.load(target);
       search.value = "";
       error.value = "";
       void nextTick(() => window.scrollTo({top:0,behavior:"instant"}));
@@ -544,7 +548,7 @@ createApp({
     }
     onMounted(() => {
       void refresh();
-      timer = setInterval(resume, 4000);
+      timer = setInterval(resume, 2000);
       window.addEventListener("focus", resume);
       document.addEventListener("visibilitychange", resume);
       document.addEventListener("keydown", keyboard);
@@ -683,26 +687,16 @@ createApp({
                         : null,
                     ]),
                     h("td", { class: "staff-delivery-cell" }, [
-                      fleet.quickAssign(order),
-                      h(
-                        "span",
-                        { class: "staff-delivery-status" },
-                        order.status === "confirmed"
-                          ? trackingLabel(
-                              order.receipt?.tracking?.stage ?? "confirmed",
-                            )
-                          : "—",
-                      ),
-                      order.status === "confirmed"
-                        ? h("small", "Automatic demo timeline")
-                        : null,
-                      order.status === "confirmed" &&
-                      order.receipt?.tracking?.expectedDeliveryAt
-                        ? h(
-                            "small",
-                            `Arrival · ${date(order.receipt.tracking.expectedDeliveryAt)}`,
-                          )
-                        : null,
+                      h("div", { class: "staff-delivery-content" }, [
+                        fleet.quickAssign(order),
+                        h("div", { class: "staff-delivery-meta" }, [
+                          h("span", { class: "staff-delivery-status" },
+                            order.status === "confirmed" ? trackingLabel(order.receipt?.tracking?.stage ?? "confirmed") : "—"),
+                          order.status === "confirmed" ? h("small", "Automatic demo timeline") : null,
+                          order.status === "confirmed" && order.receipt?.tracking?.expectedDeliveryAt
+                            ? h("small", "Arrival · "+date(order.receipt.tracking.expectedDeliveryAt)) : null,
+                        ]),
+                      ]),
                     ]),
                   ]),
                 )
@@ -1493,7 +1487,7 @@ createApp({
                       h(
                         "p",
                         { class: "fine-print" },
-                        "The adjustment is applied to the latest saved stock. Other open screens refresh within 4 seconds.",
+                        "The adjustment is applied to the latest saved stock. Other open screens refresh within 2 seconds.",
                       ),
                       h("div", { class: "dialog-actions" }, [
                         btn("Cancel", close, "secondary", busy.value),
@@ -1531,11 +1525,9 @@ createApp({
     function loginView() {
       return h("div", { class: "staff-login" }, [
         h("section", { class: "staff-login-story" }, [
-          h("div", { class: "brand" }, [
-            brandMark(),
-            h("strong", growth.store.value.name),
-            languageSelect(),
-            themeToggle(),
+          h("header", { class: "staff-login-topbar" }, [
+            h("div", { class: "brand" }, [brandMark(), h("strong", growth.store.value.name)]),
+            h("div", { class: "staff-login-controls" }, [languageSelect(), themeToggle()]),
           ]),
           h("span", { class: "eyebrow" }, "BEHIND EVERY GOOD FIND"),
           h("h1", "A little care.\nA better shop."),
@@ -1612,7 +1604,8 @@ createApp({
         "One product. More choices.",
         "Manage option SKUs with independent prices and stock.",
       ],
-      support:["Help customers with confidence.","Manage requests and keep every conversation in one place."],
+      "delivery-support":["Support your delivery team.","Driver requests, delivery issues and staff replies."],
+ support:["Help customers with confidence.","Manage requests and keep every conversation in one place."],
       targets:["Give your sales a direction.","Track weekly and monthly goals against live order revenue."],
       recovery:["Bring unfinished baskets back.","Saved carts help signed-in customers continue shopping."],
       settings:["Make the store your own.","Manage public store details and loyalty rules."],
@@ -1666,6 +1659,7 @@ createApp({
                     ["variants", "box", "Product variants"],
                     ["returns", "refresh", "Returns & refunds"],
                     ["support", "user", "Customer support"],
+ ["delivery-support", "truck", "Delivery support"],
                     ["targets", "chart", "Sales targets"],
                     ["recovery", "cart", "Cart recovery"],
                     ["settings", "grid", "Store settings"],
@@ -1683,7 +1677,7 @@ createApp({
                       icon(i),
                       label,
                       key === "inventory"
-                        ? h("span", String(stats.value.products))
+                        ? h("span", { class: "nav-count" }, String(stats.value.products))
                         : null,
                     ],
                   ),
@@ -1724,7 +1718,7 @@ createApp({
                     "strong",
                     page.value === "activity"
                       ? "Stock activity"
-                      : ({profit:"Profit dashboard",overview:"Overview",inventory:"Inventory",products:"Products",orders:"Orders","delivery-partners":"Delivery partners",activity:"Stock activity",prices:"Price history",variants:"Product variants",returns:"Returns & refunds",support:"Customer support",targets:"Sales targets",recovery:"Cart recovery",settings:"Store settings",staff:"Staff roles"})[page.value],
+                      : ({profit:"Profit dashboard",overview:"Overview",inventory:"Inventory",products:"Products",orders:"Orders","delivery-partners":"Delivery partners",activity:"Stock activity",prices:"Price history",variants:"Product variants",returns:"Returns & refunds","delivery-support":"Delivery support",support:"Customer support",targets:"Sales targets",recovery:"Cart recovery",settings:"Store settings",staff:"Staff roles"})[page.value],
                   ),
                 ]),
                 h("div", { class: "workspace-status" }, [
@@ -1736,7 +1730,7 @@ createApp({
                     },
                     [
                       h("i"),
-                      online.value ? "Updates every 4s" : "Updates paused",
+                      online.value ? "Updates every 2s" : "Updates paused",
                     ],
                   ),
                   h("span", { class: "avatar" }, "AD"),
@@ -1787,7 +1781,7 @@ createApp({
                       btn("Dismiss", () => (error.value = ""), "text"),
                     ])
                   : null,
-                ...(["support","targets","recovery","settings","staff"].includes(page.value) ? growth.render(page.value) : page.value === "profit" ? [h(ProfitDashboard,{request,refreshTick:lastSync.value})] : page.value === "delivery-partners" ? [fleet.panel(true)] : page.value === "prices"
+                ...(["delivery-support","support","targets","recovery","settings","staff"].includes(page.value) ? growth.render(page.value) : page.value === "profit" ? [h(ProfitDashboard,{request,refreshTick:lastSync.value})] : page.value === "delivery-partners" ? [fleet.panel(true)] : page.value === "prices"
                   ? shopping.pricesPage()
                   : page.value === "variants"
                     ? shopping.variantsPage()

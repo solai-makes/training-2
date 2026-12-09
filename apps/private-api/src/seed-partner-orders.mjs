@@ -1,0 +1,18 @@
+import {createHash} from 'node:crypto';import {readFile,writeFile,mkdir} from 'node:fs/promises';import {db} from '../../../packages/prisma/src/index.ts';import {startPayment} from '../../public-api/src/payments.ts';import {syncAutomaticDeliveries} from '../../../packages/prisma/src/automatic-delivery.ts';
+if(new URL(process.env.COGNITO_LOCAL_ENDPOINT??'http://invalid').hostname!=='cognito-local')throw Error('Local training only.');
+const batch='partner-activity-20261125',file=new URL('../../../.local/partner-order-batch.json',import.meta.url);let account;
+try{account=JSON.parse(await readFile(file,'utf8'));}catch{const rows=await db.$queryRaw`SELECT customer_id AS id,name FROM store_customer_sessions WHERE NOT guest AND expires_at>now() ORDER BY created_at DESC LIMIT 1`;account=rows[0];if(!account){const rows=await db.$queryRaw`SELECT o.customer_id AS id,COALESCE(d.payload->'recipient'->>'name','Training customer') AS name FROM orders o LEFT JOIN store_order_details d ON d.order_id=o.id ORDER BY o.created_at DESC LIMIT 1`;account=rows[0];}if(!account)throw Error('Sign in to the customer site first.');await mkdir(new URL('../../../.local/',import.meta.url),{recursive:true});await writeFile(file,JSON.stringify(account));}
+try{
+ const catalog=await db.$queryRaw`SELECT id FROM products WHERE stock>=10 AND price>0 AND price<=50000 ORDER BY price,id LIMIT 30`;if(catalog.length<15)throw Error('Not enough stocked products for this test batch.');
+ const ages=[.05,.15,.3,1.2,2,3,4,5.2,6,7,8,10,16,17,18],results=[];
+ for(let i=0;i<15;i++){
+  const hex=createHash('sha256').update(batch+':'+i).digest('hex');const key=hex.slice(0,8)+'-'+hex.slice(8,12)+'-4'+hex.slice(13,16)+'-a'+hex.slice(17,20)+'-'+hex.slice(20,32);
+  const prior=await db.$queryRaw`SELECT order_id AS id FROM store_checkout_keys WHERE customer_id=${account.id} AND key=${key}::uuid`;
+  const order=prior[0]??await startPayment(account.id,key,{items:[{productId:catalog[i].id,quantity:1+i%3}],recipient:{name:account.name,address:['2-4-7 Marunouchi, Chiyoda-ku','3-5-2 Minatomirai, Nishi-ku','1-6-2 Umeda, Kita-ku'][i%3],city:['Tokyo','Yokohama','Osaka'][i%3],postalCode:['100-0005','220-0012','530-0001'][i%3],deliveryPreference:['standard','door','reception'][i%3],deliveryInstructions:['Please leave the parcel at reception.','Please contact staff if the recipient is unavailable.','Please handle the parcel with care.'][i%3]},currency:'JPY',paymentMethod:'cod'});
+  if(!prior[0]){const when=new Date(Date.now()-ages[i]*3600000).toISOString();await db.$transaction(async tx=>{await tx.$executeRaw`SELECT pg_advisory_xact_lock(2026110216)`;const rows=await tx.$queryRaw`SELECT payload FROM store_order_details WHERE order_id=${order.id}::uuid FOR UPDATE`;const payload={...rows[0].payload,confirmedAt:when,trainingBatch:batch,testOrder:true};delete payload.tracking;await tx.$executeRaw`UPDATE store_order_details SET payload=${JSON.stringify(payload)}::jsonb WHERE order_id=${order.id}::uuid`;await tx.$executeRaw`UPDATE orders SET created_at=${new Date(when)},updated_at=now() WHERE id=${order.id}::uuid`;});}
+  results.push(order.id);
+ }
+ await syncAutomaticDeliveries();
+ const stages=await db.$queryRaw`SELECT COALESCE(payload->'tracking'->>'stage','confirmed') AS stage,count(*)::int AS count FROM store_order_details WHERE payload->>'trainingBatch'=${batch} GROUP BY 1`;
+ console.log(JSON.stringify({createdOrExisting:results.length,customer:account.name,stages,allOrders:results.map(id=>id.slice(0,8).toUpperCase()),payment:'COD due; no real charge. Local training orders.'},null,2));
+}finally{await db.$disconnect();}

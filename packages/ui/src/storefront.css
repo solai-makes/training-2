@@ -106,7 +106,7 @@ small {
   color: #75aaff;
 }
 .danger {
-  color: #b14d43 !important;
+  color: var(--ui-danger-ink, #b14d43) !important;
 }
 .eyebrow {
   display: block;

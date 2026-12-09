@@ -27,14 +27,16 @@ export function stockCharts(
       1,
       ...daily.flatMap((d) => [d.incoming, d.outgoing]),
     ),
-    maxStock = Math.max(1, ...daily.map((d) => d.closing));
+    maxStock = Math.max(1, Math.ceil(Math.max(1,...daily.map(d=>d.closing))*1.15));
   const width = 680,
     height = 200,
     pad = 30,
-    plotW = width - pad * 2,
+    left = Math.max(60,String(maxStock).length*7+18),
+    right = width-18,
+    plotW = right-left,
     plotH = height - pad * 2;
   const point = (d: (typeof daily)[number], i: number) => [
-    pad + (daily.length <= 1 ? plotW / 2 : (i / (daily.length - 1)) * plotW),
+    left + (daily.length <= 1 ? plotW / 2 : (i / (daily.length - 1)) * plotW),
     height - pad - (d.closing / maxStock) * plotH,
   ];
   const line = daily.map((d, i) => point(d, i).join(",")).join(" ");
@@ -98,10 +100,11 @@ export function stockCharts(
           h("span", { class: "legend-in" }, "Stock in"),
           h("span", { class: "legend-out" }, "Stock out"),
         ]),
-        h(
+        h("div", { class: "movement-chart-viewport", tabindex: 0, "aria-label": "Units added and removed" }, [h(
           "div",
           {
             class: days === 30 ? "movement-bars compact" : "movement-bars",
+            style: { "--movement-columns": Math.max(1, daily.length), "--movement-min-width": days === 7 ? Math.max(350, daily.length * (String(Math.ceil(maxMovement)).length * 14 + 24)) + "px" : "420px" },
             role: "img",
             "aria-label": daily
               .map(
@@ -124,7 +127,7 @@ export function stockCharts(
                       class: "movement-in",
                       style: { height: `${(d.incoming / maxMovement) * 100}%` },
                     },
-                    d.incoming && days === 7 ? String(d.incoming) : "",
+                    d.incoming && days === 7 ? [h("span", { class: "movement-value", "aria-hidden": "true" }, String(d.incoming))] : [],
                   ),
                   h(
                     "div",
@@ -132,17 +135,18 @@ export function stockCharts(
                       class: "movement-out",
                       style: { height: `${(d.outgoing / maxMovement) * 100}%` },
                     },
-                    d.outgoing && days === 7 ? String(d.outgoing) : "",
+                    d.outgoing && days === 7 ? [h("span", { class: "movement-value", "aria-hidden": "true" }, String(d.outgoing))] : [],
                   ),
                 ]),
                 h("small", days === 7 || i % 5 === 0 ? d.day.slice(5) : ""),
               ],
             ),
           ),
-        ),
+        )]),
       ]),
       h("div", { class: "closing-chart" }, [
-        h("h3", "Closing stock trend"),
+        h("h3", "Stock remaining each day"),
+ h("p",{class:"fine-print"},"End-of-day units available. A flat line means the closing quantity stayed the same."),
         h(
           "svg",
           {
@@ -154,40 +158,40 @@ export function stockCharts(
           },
           [
             h("line", {
-              x1: pad,
+              x1: left,
               y1: height - pad,
-              x2: width - pad,
+              x2: right,
               y2: height - pad,
-              stroke: "#e3e9de",
+              stroke: "var(--stock-grid)",
             }),
             h("line", {
-              x1: pad,
+              x1: left,
               y1: pad,
-              x2: width - pad,
+              x2: right,
               y2: pad,
-              stroke: "#edf1e8",
+              stroke: "var(--stock-grid)",
               "stroke-dasharray": "4 4",
             }),
             h(
               "text",
-              { x: 3, y: height - pad + 4, fill: "#7d8d72", "font-size": 10 },
+              { x: left-12, "text-anchor":"end", y: height - pad + 4, fill: "var(--stock-muted)", "font-size": 10 },
               "0",
             ),
             h(
               "text",
-              { x: 3, y: pad + 4, fill: "#7d8d72", "font-size": 10 },
+              { x: left-12, "text-anchor":"end", y: pad + 4, fill: "var(--stock-muted)", "font-size": 10 },
               String(maxStock),
             ),
             line
               ? h("polygon", {
-                  points: `${pad},${height - pad} ${line} ${width - pad},${height - pad}`,
-                  fill: "#edf4e7",
+                  points: `${left},${height - pad} ${line} ${right},${height - pad}`,
+                  fill: "var(--stock-area)",
                 })
               : null,
             h("polyline", {
               points: line,
               fill: "none",
-              stroke: "#64884d",
+              stroke: "var(--stock-line)",
               "stroke-width": 3,
               "stroke-linejoin": "round",
               "stroke-linecap": "round",
@@ -198,7 +202,7 @@ export function stockCharts(
                 const i = daily.indexOf(d),
                   [x, y] = point(d, i);
                 return h("g", [
-                  h("circle", { cx: x, cy: y, r: 3.5, fill: "#64884d" }, [
+                  h("circle", { cx: x, cy: y, r: 3.5, fill: "var(--stock-line)" }, [
                     h("title", `${d.day}: ${d.closing} units`),
                   ]),
                   h(
@@ -207,7 +211,7 @@ export function stockCharts(
                       x,
                       y: height - 7,
                       "text-anchor": "middle",
-                      fill: "#7d8d72",
+                      fill: "var(--stock-muted)",
                       "font-size": 10,
                     },
                     d.day.slice(5),

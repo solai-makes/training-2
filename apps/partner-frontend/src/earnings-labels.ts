@@ -1,0 +1,43 @@
+import {language} from '../../../packages/ui/src/language.ts';
+const labels = {
+  nav: ['Earnings','収益','வருவாய்','收益'],
+  title: ['Every delivery adds up.','一件ずつ、成果を積み重ねよう。','ஒவ்வொரு விநியோகமும் முக்கியம்.','每次配送，都有收获。'],
+  intro: ['Your completed deliveries and estimated earnings, together.','配達実績と概算収益をまとめて確認できます。','முடித்த விநியோகங்களையும் மதிப்பிடப்பட்ட வருவாயையும் காணுங்கள்.','查看已完成配送和预估收益。'],
+  estimate: ['Estimated earnings','概算収益','மதிப்பிடப்பட்ட வருவாய்','预估收益'],
+  basis: ['¥500 per completed delivery · estimate only, no payout is processed.','配達完了1件につき500円の概算です。支払い処理は行いません。','முடித்த விநியோகம் ஒன்றுக்கு ¥500 மதிப்பீடு. பணம் செலுத்தப்படாது.','每完成一单预估¥500；此处不处理付款。'],
+  today: ['Today','今日','இன்று','今天'],
+  week: ['This week','今週','இந்த வாரம்','本周'],
+  completed: ['Completed this week','今週の配達完了','இந்த வாரம் முடித்தவை','本周已完成'],
+  rating: ['Staff rating','スタッフ評価','பணியாளர் மதிப்பீடு','员工评分'],
+  unrated: ['Not rated yet','未評価','இன்னும் மதிப்பிடப்படவில்லை','暂无评分'],
+  ratingNote: ['Maintained by staff','スタッフが管理する評価','பணியாளர்கள் நிர்வகிக்கும் மதிப்பீடு','由员工维护'],
+  previous: ['Previous week','先週','கடந்த வாரம்','上周'],
+  daily: ['Daily earnings','日別の概算収益','தினசரி வருவாய்','每日预估收益'],
+  zone: ['Monday–Sunday · Japan time','月曜日〜日曜日・日本時間','திங்கள்–ஞாயிறு · ஜப்பான் நேரம்','周一至周日 · 日本时间'],
+  future: ['Upcoming','予定','வரவுள்ளது','尚未到来'],
+  goal: ['Your weekly goal','今週の目標','உங்கள் வார இலக்கு','每周目标'],
+  goalNote: ['A personal delivery target. It does not affect assignments.','自分用の配達目標です。注文の割り当てには影響しません。','தனிப்பட்ட விநியோக இலக்கு. பணியொதுக்கீடு மாறாது.','个人配送目标，不影响订单分配。'],
+  goalLabel: ['Deliveries per week','週の目標件数','வார விநியோக இலக்கு','每周配送目标'],
+  goalHint: ['Choose a whole number from 1 to 500.','1〜500の整数を入力してください。','1 முதல் 500 வரை முழு எண்ணை உள்ளிடுங்கள்.','请输入1至500之间的整数。'],
+  save: ['Save goal','目標を保存','இலக்கைச் சேமி','保存目标'],
+  saved: ['Goal saved on this device.','この端末に目標を保存しました。','இந்தச் சாதனத்தில் இலக்கு சேமிக்கப்பட்டது.','目标已保存在此设备。'],
+  unsaved: ['Goal applied for this visit; device storage is unavailable.','今回の表示には反映されましたが、端末への保存はできません。','இந்த அமர்வுக்கு இலக்கு அமைக்கப்பட்டது; சாதனத்தில் சேமிக்க முடியவில்லை.','目标已用于本次访问，无法保存到设备。'],
+  reached: ['Weekly goal reached','今週の目標を達成しました','வார இலக்கை அடைந்துவிட்டீர்கள்','已达成本周目标'],
+  remaining: ['Deliveries remaining','目標までの残り件数','மீதமுள்ள விநியோகங்கள்','距离目标剩余单数'],
+  recent: ['Recent completed deliveries','最近の配達完了','சமீபத்தில் முடித்த விநியோகங்கள்','近期完成的配送'],
+  ledgerNote: ['This week and last week · up to 20 records','今週と先週・最大20件','இந்த வாரமும் கடந்த வாரமும் · 20 பதிவுகள் வரை','本周和上周 · 最多20条'],
+  empty: ['No completed deliveries in this period yet.','この期間の配達完了はまだありません。','இந்தக் காலத்தில் இன்னும் விநியோகங்கள் முடிக்கப்படவில்லை.','此期间暂无已完成配送。'],
+  recorded: ['Only saved, completed assignments count. Illustrative career history is excluded.','保存された配達完了の実績のみ集計します。説明用の経歴データは含みません。','சேமிக்கப்பட்டு முடிக்கப்பட்ட விநியோகங்கள் மட்டுமே கணக்கிடப்படும். விளக்கத்திற்கான பழைய பதிவுகள் சேர்க்கப்படாது.','仅统计已保存的完成配送，不包含演示履历。'],
+  loading: ['Loading earnings…','収益を読み込み中…','வருவாய் ஏற்றப்படுகிறது…','正在加载收益…'],
+  failed: ['Earnings could not update. Your delivery controls are still available.','収益を更新できませんでした。配達機能は引き続き利用できます。','வருவாயைப் புதுப்பிக்க முடியவில்லை. விநியோக வசதிகள் தொடர்ந்து செயல்படும்.','无法更新收益，配送功能仍可使用。'],
+  retry: ['Retry','再試行','மீண்டும் முயற்சி','重试'],
+  updated: ['Updated','最終更新','புதுப்பிக்கப்பட்டது','更新时间'],
+  refreshing: ['Updating…','更新中…','புதுப்பிக்கப்படுகிறது…','正在更新…'],
+  auto: ['Updates every 5 seconds','5秒ごとに更新','ஒவ்வொரு 5 வினாடிக்கும் புதுப்பிக்கப்படும்','每5秒更新'],
+  deliveries: ['deliveries','件','விநியோகங்கள்','单'],
+  allTime: ['Recorded deliveries · all time','記録済みの累計配達数','மொத்தப் பதிவு செய்யப்பட்ட விநியோகங்கள்','累计记录配送'],
+} as const;
+export type EarningsLabel = keyof typeof labels;
+export function earningsLabel(key: EarningsLabel) {
+  return labels[key][({en:0,ja:1,ta:2,zh:3} as const)[language.value]];
+}

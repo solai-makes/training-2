@@ -1,3 +1,4 @@
+import {experienceLabels} from './experience-labels.ts';
 import {profitLabels} from "./profit-labels.ts";
 import { repairLabels } from "./ui-repair-labels.ts";
 // UI text only. Product data, identifiers and API enum values remain unchanged.
@@ -2580,3 +2581,5 @@ completeLabels.push(...([["Loyalty rewards","விசுவாசப் பர�
 completeLabels.push(...repairLabels.filter(([key])=>!completeLabels.some(([existing])=>existing===key)));
 
 completeLabels.push(...profitLabels);
+
+completeLabels.push(...experienceLabels.filter(([key])=>!completeLabels.some(([existing])=>existing===key)));

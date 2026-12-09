@@ -1,0 +1,1 @@
+export function completedDeliverySummary(recorded:number,details?:Record<string,unknown>){const value=details?.priorCompletedSample;const example=typeof value==='number'&&Number.isSafeInteger(value)&&value>=0?value:0;const actual=Number.isSafeInteger(recorded)&&recorded>=0?recorded:0;return {actual,example,total:actual+example};}

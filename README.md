@@ -2,28 +2,33 @@
 
 ## Quick start
 
-Open this folder in the VS Code Dev Container, then run:
+For a new laptop, follow [the complete laptop setup guide](docs/laptop-setup.md), including
+the optional private database transfer before first startup.
+
+Open this folder in the VS Code Dev Container, wait for dependency installation, then run:
 
 ```bash
 pnpm dev
 ```
 
-This applies SQL migrations, prepares local Cognito accounts, generates Prisma
-from PostgreSQL, and starts all four app servers. It does not reset existing products.
+This prepares local authentication, applies pending migrations, generates Prisma, and starts
+both APIs and all three frontends. Existing database records are preserved.
 
-- Admin: http://localhost:5174/
-- Local admin email: `admin@example.test`
-- Local admin password: `Training2-local!`
-- Shop scaffold: http://localhost:5173/
+- Customer: http://localhost:5173/
+- Staff: http://localhost:5174/ — local account `admin@example.test` / `Training2-local!`
+- Delivery Partner: http://localhost:5175/ — select a driver and use their name as the local password
+- Complete Home 3D and Walk inside: http://localhost:5173/#home3d
 
-The Admin page supports registering and listing products, including duplicate-code
-and input validation. Product data persists in PostgreSQL. Shop search and ordering
-are not implemented yet. These credentials are only for the local Cognito emulator.
+The app includes catalog search, ordering, receipts, returns, delivery partner assignment,
+support, analytics, estimated delivery earnings, and interactive 3D room shopping. Staff
+requests use GraphQL with PostGraphile. Card and QR payments are local simulations.
 
-Run `pnpm setup:local` before `pnpm typecheck`, `pnpm test`, or `pnpm build`
-on a fresh container. Stop development servers with Ctrl+C.
+Code and bundled assets are kept in Git. Current orders, accounts, stock, and uploaded product
+photos live in PostgreSQL; transfer them separately using the guide. Browser-only cart and
+room customizations are local to each browser.
 
-See [development environment](docs/development-environment.md) for details.
+See [development environment](docs/development-environment.md) for the original environment notes.
+The requirements below describe the initial Training 2 scope.
 
 ## Overview
 
@@ -43,9 +48,9 @@ See [development environment](docs/development-environment.md) for details.
 * Screen Contractによる仕様管理
 * AI Agentを活用した開発フロー
 
-GraphQL は本プロジェクトでは採用しません。
+現在のブランチでは、Training 3として管理システムにGraphQL（PostGraphile）を導入しています。
 
-GraphQL の学習および導入は次プロジェクトである **training3** にて行います。
+Training 3の実装は、このTraining 2プロジェクトを拡張したものです。
 
 ---
 

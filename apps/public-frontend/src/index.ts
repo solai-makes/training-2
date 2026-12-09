@@ -1,3 +1,9 @@
+import {CartRoomSets} from './cart-room-sets.ts';
+import {parseRoomCart,reconcileRoomSets,partitionRoomCart,addRoomSet,changeRoomQuantity,removeRoomSet,type CartRoomSet,type RoomSetInfo,type CartEdit} from './room-cart.ts';
+import {roomCartText,roomSetName} from './room-cart-labels.ts';
+import {CompleteHome} from './home3d.ts';
+import {RoomSectors} from './room-sectors.ts';
+import {RoomBuilder} from './room-builder.ts';
 import "./room-nav.css";
 import {ShopRoom} from "./shop-room.ts";
 import {confirmedOrder} from "../../../packages/ui/src/order-confirmation.ts";
@@ -74,6 +80,9 @@ import "./offer-countdown.css";
 import "../../../packages/ui/src/theme.css";
 
 import "../../../packages/ui/src/ui-repairs.css";
+import "../../../packages/ui/src/theme-system.css";
+import "./cart-room-sets.css";
+import "./shopping-benefits.css";
 
 const icon = (name: string) =>
   h("span", { class: "icon", innerHTML: iconSvg(name) });
@@ -100,7 +109,7 @@ createApp({
   setup() {
     type Page =
       | "shop"
-      | "room"
+      | "home3d" | "room" | "room-builder" | "spaces" | "room-gaming" | "room-study"
       | "cart"
       | "checkout"
       | "orders"
@@ -119,6 +128,8 @@ createApp({
       orderTotal = ref(0),
       orderPage = ref(1);
     const cart = ref<CartItem[]>(readCart("training2.cart"));
+    const roomSets=ref<CartRoomSet[]>(parseRoomCart(sessionStorage.getItem("training2.cart.rooms")??"",cart.value));
+    const roomCart=computed(()=>partitionRoomCart(cart.value,roomSets.value));
     const page = ref<Page>("shop"),
       search = ref(""),
       department = ref("All products"),
@@ -271,8 +282,11 @@ createApp({
       if (target === "checkout") void shopping.prepareCheckout(delivery);
     }
     function remember() {
+      roomSets.value=reconcileRoomSets(cart.value,roomSets.value);
       sessionStorage.setItem("training2.cart", JSON.stringify(cart.value));
+      sessionStorage.setItem("training2.cart.rooms",JSON.stringify({version:1,sets:roomSets.value}));
     }
+    watch(cart,remember,{deep:true});
     async function acceptCustomerSession(session: {
       token: string;
       name: string;
@@ -689,13 +703,18 @@ createApp({
         Math.min(product.stock, 1000)
       ) {
         notify("You have reached the available quantity.");
-        return;
+        return false;
       }
       if (existing) existing.quantity += quantity;
       else cart.value.push({ productId: product.id, quantity });
       remember();
       notify(`${product.name} added to your cart.`);
+      return true;
     }
+    function applyRoomCart(result:CartEdit){if(!result.ok){notify(result.reason==='limit'?roomCartText('limit'):'Not enough stock for this setup. Your cart was not changed.');return false;}cart.value=result.cart;roomSets.value=result.sets;remember();return true;}
+    function addRoom(items:Product[],info:RoomSetInfo={key:'room',name:'Your room preview'}){if(busy.value)return false;const result=addRoomSet(cart.value,roomSets.value,items,info,crypto.randomUUID());if(!applyRoomCart(result))return false;notify('Your room setup was added to the cart.');return true;}
+    function changeCartPart(setId:string|null,id:string,value:number){if(busy.value)return;const product=catalog.value.find(p=>p.id===id);applyRoomCart(changeRoomQuantity(cart.value,roomSets.value,setId,id,value,product?.stock??0));}
+    function removeCartRoom(id:string){if(busy.value)return;applyRoomCart(removeRoomSet(cart.value,roomSets.value,id));}
     function quantity(id: string, value: number) {
       if (value <= 0) cart.value = cart.value.filter((i) => i.productId !== id);
       else {
@@ -1039,7 +1058,7 @@ createApp({
       }
       if (
         [
-          "shop", "room",
+          "shop", "home3d", "room", "room-builder", "spaces", "room-gaming", "room-study",
           "cart",
           "checkout",
           "orders",
@@ -1425,23 +1444,14 @@ createApp({
       ]);
     }
     const quantityDraft = reactive<Record<string,string>>({});
-    function quantityControl(item: CartItem, product: Product) {
-      const maximum = Math.min(product.stock,1000);
-      const commit = () => { const result=quantityFromText(quantityDraft[item.productId] ?? String(item.quantity),item.quantity,maximum);if(result.invalid)notify("Enter a whole-number quantity.");else { quantity(item.productId,result.quantity);if(result.adjusted)notify(`Quantity adjusted to ${result.quantity} for current stock.`); } delete quantityDraft[item.productId]; };
-      return h("div", { class: "quantity" }, [
-        button(
-          "−",
-          () => {delete quantityDraft[item.productId];quantity(item.productId, item.quantity - 1);},
-          "plain",
-          busy.value || item.quantity <= 1,
-        ),
-        h("input",{class:"quantity-input",type:"number",inputmode:"numeric",min:1,max:maximum,step:1,value:quantityDraft[item.productId] ?? String(item.quantity),disabled:busy.value || maximum<1,"aria-label":`Quantity for ${product.name}`,title:`Maximum quantity: ${maximum}`,onInput:(event:Event)=>quantityDraft[item.productId]=(event.target as HTMLInputElement).value,onChange:commit,onBlur:commit,onKeydown:(event:KeyboardEvent)=>{if(event.key === "Enter"){event.preventDefault();(event.target as HTMLInputElement).blur();}}}),
-        button(
-          "+",
-          () => {delete quantityDraft[item.productId];quantity(item.productId, item.quantity + 1);},
-          "plain",
-          busy.value || item.quantity >= Math.min(product.stock, 1000),
-        ),
+    function quantityControl(item:CartItem,product:Product,update:(id:string,value:number)=>void=quantity,scope=''){
+      const key=scope+':'+item.productId,other=(cart.value.find(line=>line.productId===item.productId)?.quantity??item.quantity)-item.quantity;
+      const maximum=Math.max(0,Math.min(product.stock,1000)-other),set=roomSets.value.find(group=>group.id===scope),label=roomCartText('quantity')+' · '+product.name+(set?' · '+roomSetName(set):'');
+      const commit=()=>{if(quantityDraft[key]===undefined)return;const result=quantityFromText(quantityDraft[key],item.quantity,maximum);if(result.invalid)notify('Enter a whole-number quantity.');else{update(item.productId,result.quantity);if(result.adjusted)notify('Quantity adjusted to '+result.quantity+' for current stock.');}delete quantityDraft[key];};
+      return h('div',{class:'quantity',role:'group','aria-label':label},[
+        button('−',()=>{delete quantityDraft[key];update(item.productId,item.quantity-1);},'plain',busy.value||item.quantity<=1),
+        h('input',{class:'quantity-input',type:'number',inputmode:'numeric',min:1,max:maximum,step:1,value:quantityDraft[key]??String(item.quantity),disabled:busy.value||maximum<1,'aria-label':label,title:'Maximum quantity: '+maximum,onInput:(event:Event)=>quantityDraft[key]=(event.target as HTMLInputElement).value,onChange:commit,onBlur:commit,onKeydown:(event:KeyboardEvent)=>{if(event.key==='Enter'){event.preventDefault();(event.target as HTMLInputElement).blur();}}}),
+        button('+',()=>{delete quantityDraft[key];update(item.productId,item.quantity+1);},'plain',busy.value||item.quantity>=maximum),
       ]);
     }
     function shop() {
@@ -1806,85 +1816,23 @@ createApp({
         ]),
       ];
     }
-    function cartPage() {
-      return [
-        h("div", { class: "page-heading" }, [
-          button(
-            "Continue shopping",
-            () => navigate("shop"),
-            "text",
-            false,
-            "back",
-          ),
-          h("h1", "Your shopping cart"),
-          h(
-            "p",
-            { class: "muted" },
-            `${count.value} ${count.value === 1 ? "item" : "items"}, ready for your everyday.`,
-          ),
-        ]),
-        cart.value.length
-          ? h("div", { class: "checkout-layout" }, [
-              h(
-                "div",
-                { class: "card cart-items" },
-                lines.value.map(({ item, product }) =>
-                  product
-                    ? h("article", { class: "cart-row" }, [
-                        art(product),
-                        h("div", { class: "cart-item-copy" }, [
-                          h(
-                            "small",
-                            { class: "category-label" },
-                            category(product),
-                          ),
-                          h("h3", product.name),
-                          h(
-                            "p",
-                            {
-                              class:
-                                item.quantity > product.stock
-                                  ? "form-error"
-                                  : "muted",
-                            },
-                            product.stock
-                              ? `${product.stock} available`
-                              : "Out of stock",
-                          ),
-                          quantityControl(item, product),
-                        ]),
-                        h("div", { class: "cart-item-price" }, [
-                          h("strong", money(product.price * item.quantity)),
-                          h("small", `${money(product.price)} each`),
-                          button(
-                            "Remove",
-                            () => quantity(item.productId, 0),
-                            "text",
-                            busy.value,
-                            "trash",
-                          ),
-                        ]),
-                      ])
-                    : h("div", { class: "cart-row" }, [
-                        h("p", "This product is no longer available."),
-                        button(
-                          "Remove",
-                          () => quantity(item.productId, 0),
-                          "text",
-                        ),
-                      ]),
-                ),
-              ),
-              summary(),
-            ])
-          : h("div", { class: "empty-state card" }, [
-              icon("cart"),
-              h("h2", "Good things belong in your cart"),
-              h("p", "Explore the collection and find something you love."),
-              button("Start exploring", () => navigate("shop")),
-            ]),
-      ];
+    function renderCartItem(item:CartItem,setId:string|null=null){
+      const product=catalog.value.find(p=>p.id===item.productId),update=(id:string,value:number)=>changeCartPart(setId,id,value),scope=setId??'loose';
+      return product?h('article',{class:'cart-row',key:scope+':'+item.productId},[
+        art(product),h('div',{class:'cart-item-copy'},[h('small',{class:'category-label'},category(product)),h('h3',product.name),h('p',{class:(cart.value.find(line=>line.productId===item.productId)?.quantity??0)>product.stock?'form-error':'muted'},product.stock?product.stock+' available':'Out of stock'),quantityControl(item,product,update,scope)]),
+        h('div',{class:'cart-item-price'},[h('strong',money(product.price*item.quantity)),h('small',money(product.price)+' each'),button('Remove',()=>update(item.productId,0),'text',busy.value,'trash')]),
+      ]):h('div',{class:'cart-row',key:scope+':'+item.productId},[h('p','This product is no longer available.'),button('Remove',()=>update(item.productId,0),'text',busy.value)]);
     }
+    function cartPage(){return [
+      h('div',{class:'page-heading'},[button('Continue shopping',()=>navigate('shop'),'text',false,'back'),h('h1','Your shopping cart'),h('p',{class:'muted'},count.value+' '+(count.value===1?'item':'items')+', ready for your everyday.')]),
+      cart.value.length?h('div',{class:'checkout-layout'},[
+        h('div',{class:'card cart-items'},[
+          roomCart.value.sets.length?h(CartRoomSets,{sets:roomCart.value.sets,products:catalog.value,cart:cart.value,busy:busy.value,renderItem:(item:CartItem,setId:string)=>renderCartItem(item,setId),onRemove:removeCartRoom}):null,
+          roomCart.value.sets.length&&roomCart.value.loose.length?h('h2',{class:'cart-loose-title'},roomCartText('other')):null,
+          ...roomCart.value.loose.map(item=>renderCartItem(item)),
+        ]),summary(),
+      ]):h('div',{class:'empty-state card'},[icon('cart'),h('h2','Good things belong in your cart'),h('p','Explore the collection and find something you love.'),button('Start exploring',()=>navigate('shop'))]),
+    ];}
     function checkoutPage() {
       if (!token.value)
         return [
@@ -2492,10 +2440,18 @@ createApp({
         ],
       );
     }
+    const isHomeStudio=computed(()=>page.value==='home3d'&&!confirmingOrder.value);
+    const homeStudio=()=>h("main",{id:"main",tabindex:-1,class:"home-studio-main"},[
+      h("header",{class:"home-studio-brandbar"},[
+        h("button",{class:"brand",onClick:()=>navigate("shop"),"aria-label":"Solaistore home"},[brandMark(),h("span",growth.settings.value.name)]),
+        h("div",{class:"home-studio-actions"},[button("Back to shop",()=>navigate("shop"),"secondary small"),languageSelect(),themeToggle(),h("button",{class:"cart-nav",onClick:()=>navigate("cart")},[icon("cart"),h("span","Cart"),h("b",{class:"cart-count"},String(count.value))])])
+      ]),
+      h(CompleteHome,{products:catalog.value,onAdd:add,onAddRoom:addRoom,onView:(p:Product)=>detail.value=p,onBack:()=>navigate("spaces"),onStudy:()=>navigate("room-study"),onCart:()=>navigate("cart")})
+    ]);
     return () =>
-      h("div", { class: "shop-app" }, [
+      h("div", { class: isHomeStudio.value?"shop-app home-studio-app":"shop-app" }, [
         h("a", { href: "#main", class: "skip-link" }, "Skip to content"),
-        h(
+        ...(isHomeStudio.value?[homeStudio()]:[h(
           "div",
           { class: "announcement" },
           h("div", { class: "offer-track" }, [
@@ -2689,6 +2645,8 @@ createApp({
                 "secondary small",
               ),
               button("Wishlist",()=>navigate("wishlist"),"secondary small"),
+              button("Explore 3D spaces",()=>navigate("spaces"),`secondary small room-nav ${["spaces","home3d","room-gaming","room-study"].includes(page.value)?"room-nav-active":""}`),
+              button("Build my room",()=>navigate("room-builder"),`secondary small room-nav ${page.value==="room-builder"?"room-nav-active":""}`),
               button("Shop the room",()=>navigate("room"),`secondary small room-nav ${page.value==="room"?"room-nav-active":""}`),
               token.value.startsWith("ss_") ? button("Account password",openLogin,"secondary small") : null,
               button("Loyalty rewards",()=>navigate("loyalty"),"secondary small"),
@@ -2727,7 +2685,7 @@ createApp({
           growth.cartBanner(),
           ...(confirmingOrder.value ? orderProgress() : page.value === "wishlist" ? activity.wishlistPage() : page.value === "notifications" ? activity.notificationsPage() : page.value === "support" ? growth.supportPage() : page.value === "loyalty" ? growth.loyaltyPage() : page.value === "track-reference"
             ? referenceTracking.page()
-            : page.value === "room" ? [h(ShopRoom,{products:catalog.value,onAdd:add,onView:(p:Product)=>detail.value=p})] : page.value === "shop"
+            : page.value === "spaces" ? [h(RoomSectors,{products:catalog.value,onOpen:(sector:"gaming"|"study"|"general"|"home")=>navigate(sector==="home"?"home3d":sector==="general"?"room-builder":sector==="gaming"?"room-gaming":"room-study")})] : page.value === "room-gaming"||page.value === "room-study" ? [h(RoomBuilder,{key:page.value,sector:page.value==="room-gaming"?"gaming":"study",products:catalog.value,onAddRoom:addRoom,onBack:()=>navigate("spaces")})] : page.value === "room-builder" ? [h(RoomBuilder,{key:"room-builder",products:catalog.value,onAddRoom:addRoom})] : page.value === "room" ? [h(ShopRoom,{products:catalog.value,onAdd:add,onAddRoom:addRoom,onView:(p:Product)=>detail.value=p})] : page.value === "shop"
               ? shop()
               : page.value === "cart"
                 ? cartPage()
@@ -2760,15 +2718,15 @@ createApp({
         ]),
         siteFooter({settings:growth.settings.value,onNavigate:target=>{if(target==="shop")clearCatalogFilters();navigate(target);},onStaff:()=>{
           const url=new URL(location.href);url.port="5174";url.pathname="/";url.hash="";url.search=`?lang=${language.value}`;location.assign(url.href);
-        }}),
+        }})]),
         notice.value
           ? h("div", { class: "toast", role: "status" }, [
               icon("check"),
               notice.value,
             ])
           : null,
-        h(BackToTop,{customer:true,hidden:loginOpen.value||!!detail.value||!!cancelTarget.value||!!couponCelebration.value}),
-        helper.render(page.value === "cart" || page.value === "checkout" || loginOpen.value || !!detail.value || !!cancelTarget.value || !!couponCelebration.value || !!notice.value),
+        h(BackToTop,{customer:true,hidden:isHomeStudio.value||loginOpen.value||!!detail.value||!!cancelTarget.value||!!couponCelebration.value}),
+        helper.render(isHomeStudio.value || page.value === "cart" || page.value === "checkout" || loginOpen.value || !!detail.value || !!cancelTarget.value || !!couponCelebration.value || !!notice.value),
         couponCelebration.value
           ? h(
               "dialog",

@@ -268,10 +268,10 @@ export async function reserveLoyalty(
   }
   await tx.$executeRaw`UPDATE store_saved_carts SET items='[]'::jsonb,version=version+1,updated_at=now() WHERE customer_id=${customer}`;
 }
-export async function tickets(customer: string | null) {
+export async function tickets(customer: string | null,audience="all") {
   const rows = await db.$queryRaw<
     Array<Record<string, unknown> & { id: string }>
-  >`SELECT id,subject,status,version,order_id AS "orderId",created_at AS "createdAt",updated_at AS "updatedAt" FROM store_support_tickets WHERE (${customer}::text IS NULL OR customer_id=${customer}) ORDER BY updated_at DESC,id LIMIT 50`;
+  >`SELECT id,subject,status,version,CASE WHEN customer_id LIKE 'partner:%' THEN 'delivery' ELSE 'customer' END AS audience,order_id AS "orderId",created_at AS "createdAt",updated_at AS "updatedAt" FROM store_support_tickets WHERE (${customer}::text IS NULL OR customer_id=${customer}) AND (${audience}='all' OR (${audience}='delivery' AND customer_id LIKE 'partner:%') OR (${audience}='customer' AND customer_id NOT LIKE 'partner:%')) ORDER BY updated_at DESC,id LIMIT 50`;
   if (!rows.length) return [];
   const ids = rows.map((r) => r.id);
   const messages = await db.$queryRaw<

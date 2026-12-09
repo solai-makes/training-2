@@ -1,0 +1,182 @@
+[
+  {
+    "asset": "oak_veneer_01",
+    "file": "wood-color.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_diff_1k.jpg",
+    "md5": "39a99df4e328d62d74f3122722a64a95",
+    "bytes": 641756,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/oak_veneer_01",
+    "derivedFile": "wood-color.webp",
+    "processing": "512px neutral luminance for tint preview"
+  },
+  {
+    "asset": "oak_veneer_01",
+    "file": "wood-normal.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_nor_gl_1k.jpg",
+    "md5": "d05406f5fdaf51f0d7b115b35d9af1b7",
+    "bytes": 484844,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/oak_veneer_01",
+    "derivedFile": "wood-normal.webp",
+    "processing": "512px WebP"
+  },
+  {
+    "asset": "oak_veneer_01",
+    "file": "wood-roughness.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_rough_1k.jpg",
+    "md5": "a19b44176a078b9ae93314133848c9aa",
+    "bytes": 865194,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/oak_veneer_01",
+    "derivedFile": "wood-roughness.webp",
+    "processing": "512px WebP"
+  },
+  {
+    "asset": "wood_floor",
+    "file": "floor-color.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_diff_1k.jpg",
+    "md5": "b7e927d2bf2f8f103820ff3890c8407c",
+    "bytes": 734493,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/wood_floor",
+    "derivedFile": "floor-color.webp",
+    "processing": "512px neutral luminance for tint preview"
+  },
+  {
+    "asset": "wood_floor",
+    "file": "floor-normal.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_nor_gl_1k.jpg",
+    "md5": "620f174d2c09b579c5d02d37b2106668",
+    "bytes": 423303,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/wood_floor",
+    "derivedFile": "floor-normal.webp",
+    "processing": "512px WebP"
+  },
+  {
+    "asset": "wood_floor",
+    "file": "floor-roughness.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor/wood_floor_rough_1k.jpg",
+    "md5": "36146634f1dbd1bc30cd071857584c10",
+    "bytes": 527754,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/wood_floor",
+    "derivedFile": "floor-roughness.webp",
+    "processing": "512px WebP"
+  },
+  {
+    "asset": "rough_linen",
+    "file": "fabric-color.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_diff_1k.jpg",
+    "md5": "663db789fb075462b685c1f740e58930",
+    "bytes": 835801,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/rough_linen",
+    "derivedFile": "fabric-color.webp",
+    "processing": "512px neutral luminance for tint preview"
+  },
+  {
+    "asset": "rough_linen",
+    "file": "fabric-normal.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_nor_gl_1k.jpg",
+    "md5": "3350269a2e9c472aa406bd3cc1eaf2c8",
+    "bytes": 916843,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/rough_linen",
+    "derivedFile": "fabric-normal.webp",
+    "processing": "512px WebP"
+  },
+  {
+    "asset": "rough_linen",
+    "file": "fabric-roughness.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_rough_1k.jpg",
+    "md5": "a380b24cc43cff88c39510305ebf0020",
+    "bytes": 1083725,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/rough_linen",
+    "derivedFile": "fabric-roughness.webp",
+    "processing": "512px WebP"
+  },
+  {
+    "asset": "lebombo",
+    "file": "interior.hdr",
+    "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/lebombo_1k.hdr",
+    "md5": "eb75d6df7d824e83940e2c7f2ef65c70",
+    "bytes": 1476953,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/lebombo"
+  },
+  {
+    "asset": "potted_plant_02",
+    "file": "plant/model.gltf",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_02/potted_plant_02_1k.gltf",
+    "md5": "9999d7e6c51018a85551840e1bdae656",
+    "bytes": 6653,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/potted_plant_02"
+  },
+  {
+    "asset": "potted_plant_02",
+    "file": "plant/textures/potted_plant_02_leaves_diff_1k.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_diff_1k.jpg",
+    "md5": "e8a026bd7bfa6497729d855c59da03ce",
+    "bytes": 167700,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/potted_plant_02"
+  },
+  {
+    "asset": "potted_plant_02",
+    "file": "plant/potted_plant_02.bin",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_02/potted_plant_02.bin",
+    "md5": "cdbd4619b2596c9c469ad34676085fa8",
+    "bytes": 1852244,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/potted_plant_02"
+  },
+  {
+    "asset": "potted_plant_02",
+    "file": "plant/textures/potted_plant_02_pot_rough_1k.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_rough_1k.jpg",
+    "md5": "68ed80fa32791fb0e81df61a75de40b4",
+    "bytes": 114886,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/potted_plant_02"
+  },
+  {
+    "asset": "potted_plant_02",
+    "file": "plant/textures/potted_plant_02_leaves_rough_1k.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_rough_1k.jpg",
+    "md5": "ba934a78cc6496d934c014eb8a33af37",
+    "bytes": 102396,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/potted_plant_02"
+  },
+  {
+    "asset": "potted_plant_02",
+    "file": "plant/textures/potted_plant_02_pot_diff_1k.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_diff_1k.jpg",
+    "md5": "97e149c93eb0d962e491d4c82d3ce477",
+    "bytes": 155244,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/potted_plant_02"
+  },
+  {
+    "asset": "potted_plant_02",
+    "file": "plant/textures/potted_plant_02_leaves_nor_gl_1k.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_nor_gl_1k.jpg",
+    "md5": "2420d5c0ab87426f5318a5e91d1ea3bb",
+    "bytes": 127232,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/potted_plant_02"
+  },
+  {
+    "asset": "potted_plant_02",
+    "file": "plant/textures/potted_plant_02_pot_nor_gl_1k.jpg",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_nor_gl_1k.jpg",
+    "md5": "fbb44ccc1c6564b2837b79a11ed45d58",
+    "bytes": 108343,
+    "license": "CC0-1.0",
+    "page": "https://polyhaven.com/a/potted_plant_02"
+  }
+]

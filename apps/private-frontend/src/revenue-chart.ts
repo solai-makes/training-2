@@ -1,3 +1,4 @@
+import {sampleRevenue} from './sample-revenue.ts';
 import {
   computed,
   defineComponent,
@@ -12,11 +13,14 @@ import { revenueGeometry, revenueScaleMaximum } from "./chart-layout.ts";
 type Day = { day: string; revenue: number; orders: number };
 export const RevenueChart = defineComponent({
   props: {
+    samplePreview: {type:Boolean,default:false},
     daily: { type: Array as PropType<Day[]>, required: true },
     from: { type: String, required: true },
     to: { type: String, required: true },
   },
   setup(props) {
+    const showSample=ref(props.samplePreview);
+    const displayedDaily=computed(()=>showSample.value?sampleRevenue(props.daily):props.daily);
     const selected = ref<number | null>(null),
       host = ref<HTMLElement | null>(null),
       width = ref(680);
@@ -24,7 +28,7 @@ export const RevenueChart = defineComponent({
       frame = 0,
       pendingIndex: number | null = null;
     const geometry = computed(() => {
-      const values = props.daily.map((day) => day.revenue),
+      const values = displayedDaily.value.map((day) => day.revenue),
         maximum = revenueScaleMaximum(values);
       return revenueGeometry(
         values,
@@ -39,21 +43,21 @@ export const RevenueChart = defineComponent({
         day: "numeric",
         timeZone: "UTC",
       });
-      return props.daily.map((day) =>
+      return displayedDaily.value.map((day) =>
         formatter.format(new Date(day.day + "T12:00:00Z")),
       );
     });
     const renderPoints = computed(() =>
       geometry.value.points.map((point, index) => ({
         ...point,
-        day: props.daily[index],
+        day: displayedDaily.value[index],
         dateLabel: dateLabels.value[index],
         ariaLabel:
           dateLabels.value[index] +
           ": " +
-          money(props.daily[index].revenue) +
+          money(displayedDaily.value[index].revenue) +
           " · " +
-          props.daily[index].orders +
+          displayedDaily.value[index].orders +
           " " +
           t("Orders"),
       })),
@@ -73,7 +77,7 @@ export const RevenueChart = defineComponent({
       selected.value = null;
     }
     function hover(event: PointerEvent) {
-      if (event.pointerType === "touch" || !props.daily.length) return;
+      if (event.pointerType === "touch" || !displayedDaily.value.length) return;
       const svg = event.currentTarget as SVGSVGElement,
         box = svg.getBoundingClientRect(),
         g = geometry.value,
@@ -92,9 +96,9 @@ export const RevenueChart = defineComponent({
         Math.max(
           0,
           Math.min(
-            props.daily.length - 1,
+            displayedDaily.value.length - 1,
             Math.round(
-              ((x - g.left) / (g.right - g.left)) * (props.daily.length - 1),
+              ((x - g.left) / (g.right - g.left)) * (displayedDaily.value.length - 1),
             ),
           ),
         ),
@@ -119,6 +123,8 @@ export const RevenueChart = defineComponent({
         active = selected.value === null ? null : points[selected.value],
         readout = active ?? points.at(-1);
       return h("div", { class: "revenue-interactive", ref: host }, [
+ props.samplePreview?h("div",{class:"revenue-preview-controls"},[h("span",{class:"revenue-preview-label"},showSample.value?"Sample data":"Actual sales"),h("button",{type:"button",class:"btn secondary small","aria-pressed":showSample.value,onClick:()=>{clear();showSample.value=!showSample.value;}},showSample.value?"Show actual sales":"Show sample values")]):null,
+ props.samplePreview&&showSample.value?h("p",{class:"revenue-preview-note",role:"status"},"Illustrative chart values only. Totals, daily figures and PDF exports use actual sales."):null,
         h(
           "div",
           {

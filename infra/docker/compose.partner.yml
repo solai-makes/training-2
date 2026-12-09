@@ -1,0 +1,22 @@
+name: solaistore-partner
+services:
+  web:
+    restart: unless-stopped
+    image: ghcr.io/solai-makes/training-2:training3
+    command: [node, infra/docker/web-runtime.mjs]
+    working_dir: /workspace
+    ports: ['5175:8082']
+    environment:
+      WEB_APP: partner
+      API_HOST: training2_devcontainer-app-1
+    volumes: ['../../:/workspace:ro']
+    networks: [store]
+    healthcheck:
+      test: [CMD, node, '-e', "fetch('http://127.0.0.1:8082/api/partner/directory').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+networks:
+  store:
+    external: true
+    name: training2_devcontainer_training2

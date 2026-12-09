@@ -1,0 +1,17 @@
+html[data-theme] #app .benefits {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
+  padding:22px 28px;
+  margin-block:24px;
+  background:var(--ui-surface);
+  color:var(--ui-ink);
+  border:1px solid var(--ui-border);
+  border-radius:15px;
+}
+.benefits>div{display:flex;align-items:center;justify-content:flex-start;gap:13px;min-width:0;padding:0}
+html[data-theme] #app .benefits>div>.icon{width:24px;height:24px;flex:0 0 24px;color:var(--ui-primary);margin:0}
+.benefits>div>span{display:grid;gap:5px;min-width:0}
+html[data-theme] #app .benefits strong{font-size:13px;font-weight:650;line-height:1.6;color:var(--ui-ink);white-space:normal;overflow-wrap:anywhere}
+html[data-theme] #app .benefits small{font-size:12px;line-height:1.7;color:var(--ui-muted);margin:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px){html[data-theme] #app .benefits{grid-template-columns:1fr;gap:16px;padding:20px}.benefits>div+div{padding-top:16px;border-top:1px solid var(--ui-border)}}

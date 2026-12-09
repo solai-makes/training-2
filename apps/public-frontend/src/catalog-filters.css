@@ -21,3 +21,9 @@ html[data-theme="dark"] .catalog-price-input { background: #14171a; border-color
 html[data-theme="dark"] .catalog-filter-toggle:has(input:checked) { background: #1a1d22; border-color: #5d7798; }
 @media (max-width: 700px) { .catalog-filter-panel { padding: 16px; gap: 16px; } .catalog-price-fields { flex-basis: 100%; max-width: none; } .catalog-toggle-group { flex: 1 1 100%; } .catalog-filter-toggle { flex: 1; } .catalog-filter-panel > .btn { width: 100%; margin-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .catalog-filter-toggle input, .catalog-filter-toggle input::before { transition: none; } }
+
+/* Price filters use the rounded container as their single focus boundary. */
+html[data-theme] #app .catalog-price-input:focus-within{border-color:var(--ui-focus);outline:2px solid var(--ui-focus);outline-offset:2px;box-shadow:none}
+html[data-theme] #app .catalog-price-input input{background:transparent;border:0;box-shadow:none;appearance:textfield;-moz-appearance:textfield}
+html[data-theme] #app .catalog-price-input input:focus,html[data-theme] #app .catalog-price-input input:focus-visible{outline:none;box-shadow:none}
+.catalog-price-input input::-webkit-inner-spin-button,.catalog-price-input input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}

@@ -11,6 +11,7 @@ import type { Requester } from "../../../packages/ui/src/shopping-tools.ts";
 import "../../../packages/ui/src/store-growth.css";
 type Ticket = {
   id: string;
+  audience?:string;
   subject: string;
   status: string;
   orderId: string | null;
@@ -82,6 +83,7 @@ export function useStaffGrowth(
     variants: "catalog:write",
     returns: "orders:write",
     support: "support:write",
+    "delivery-support":"support:write",
     targets: "analytics:view",
     recovery: "recovery:view",
     settings: "settings:write",
@@ -97,6 +99,8 @@ export function useStaffGrowth(
     store.value = result.settings;
     ready.value = true;
   }
+  const supportAudience=ref("customer");
+  const inbox=(items:Ticket[])=>items.filter(t=>(t.audience??(t.subject.startsWith("[Delivery · ")?"delivery":"customer"))===supportAudience.value);
   async function load(page: string) {
     if (!pageAllowed(page)) return;
     try {
@@ -117,10 +121,12 @@ export function useStaffGrowth(
               item.amount === null ? "" : String(item.amount);
           }
       }
-      if (page === "support")
-        support.value = (
-          await json<{ items: Ticket[] }>("/store/growth/support")
-        ).items;
+      if (page === "support"||page === "delivery-support"){
+        supportAudience.value=page === "delivery-support"?"delivery":"customer";
+        support.value = inbox((
+          await json<{ items: Ticket[] }>("/store/growth/support?audience="+supportAudience.value)
+        ).items);
+        }
       if (page === "staff") {
         const result = await json<{
           items: typeof staff.value;
@@ -318,22 +324,24 @@ export function useStaffGrowth(
   function supportPage() {
     const current = support.value.find((t) => t.id === selectedTicket.value);
     return [
-      h("section", { class: "growth-card" }, [
-        h("h2", "Customer support"),
+      h("section", { class: "growth-card staff-support-inbox" }, [
+        h("h2",supportAudience.value==="delivery"?"Delivery support":"Customer support"),
         h(
           "p",
           { class: "growth-muted" },
-          "Replies appear in the customer's support page. No email is sent automatically.",
+          supportAudience.value==="delivery"?"Driver requests appear here. Replies return to their delivery app.":"Customer requests appear here. Replies return to their customer support page.",
         ),
         h(
           "div",
           { class: "growth-list" },
           support.value.map((t) =>
-            h("div", { class: "growth-row" }, [
+            h("div", { class: ["growth-row", t.id === selectedTicket.value ? "is-selected" : ""] }, [
               h(
                 "button",
                 {
                   class: "growth-ticket-button",
+                  type: "button",
+                  "aria-pressed": t.id === selectedTicket.value,
                   onClick: () => {
                     selectedTicket.value = t.id;
                     reply.value = "";
@@ -360,7 +368,7 @@ export function useStaffGrowth(
         !support.value.length ? h("p", "No support requests yet.") : null,
       ]),
       current
-        ? h("section", { class: "growth-card" }, [
+        ? h("section", { class: "growth-card staff-support-thread" }, [
             h("h2", current.subject),
             current.orderId
               ? h("p", `Order: ${current.orderId.slice(0, 8).toUpperCase()}`)
@@ -370,13 +378,13 @@ export function useStaffGrowth(
               { class: "growth-conversation" },
               current.messages.map((m) =>
                 h("div", { class: `growth-message ${m.sender} ${m.sender === "staff" ? "sent" : "received"}` }, [
-                  h("small", `${m.sender} · ${date(m.createdAt)}`),
+                  h("small", `${m.sender === "customer" && supportAudience.value === "delivery" ? "Driver" : m.sender} · ${date(m.createdAt)}`),
                   m.message,
                 ]),
               ),
             ),
             h("label", { class: "field" }, [
-              h("span", "Reply to customer"),
+              h("span", "Reply"),
               h("textarea", {
                 value: reply.value,
                 maxLength: 2000,
@@ -401,7 +409,7 @@ export function useStaffGrowth(
                 "Send reply",
                 () =>
                   void act(async () => {
-                    support.value = (
+                    support.value = inbox((
                       await json<{ items: Ticket[] }>(
                         `/store/growth/support/${current.id}/reply`,
                         {
@@ -412,7 +420,7 @@ export function useStaffGrowth(
                           }),
                         },
                       )
-                    ).items;
+                    ).items);
                     reply.value = "";
                     notify("Support reply saved.");
                   }),
@@ -540,7 +548,7 @@ export function useStaffGrowth(
   }
   function render(page: string) {
     return [
-      h("div", { class: "growth-page" }, [
+      h("div", { class: ["growth-page", (page === "support" || page === "delivery-support") ? "staff-support-page" : ""] }, [
         error.value
           ? h("div", { class: "error-banner", role: "alert" }, error.value)
           : null,
@@ -548,7 +556,7 @@ export function useStaffGrowth(
           ? settingsPage()
           : page === "targets"
             ? targetsPage()
-            : page === "support"
+            : (page === "support"||page === "delivery-support")
               ? supportPage()
               : page === "staff"
                 ? staffPage()

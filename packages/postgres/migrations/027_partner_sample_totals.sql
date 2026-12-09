@@ -1,0 +1,1 @@
+WITH ranked AS (SELECT id,row_number() OVER(ORDER BY md5(id::text||'partner-career'))::int AS n FROM store_delivery_people) UPDATE store_delivery_people p SET profile_details=jsonb_set(p.profile_details,'{priorCompletedSample}',to_jsonb(50+r.n*53+(abs(hashtext(p.id::text)::bigint)%31)::int)) FROM ranked r WHERE p.id=r.id AND NOT p.profile_details ? 'priorCompletedSample';

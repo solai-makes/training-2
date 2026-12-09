@@ -13,7 +13,7 @@ const definitions = `
  type StaffReceiptItem {id:ID productId:ID code:String name:String quantity:Int unitPrice:Float lineTotal:Float}
  type StaffOrder {id:ID! status:String! createdAt:String! updatedAt:String! receipt:JSON gateway:JSON items:[StaffReceiptItem!]!}
  type StaffOrderPage {items:[StaffOrder!]! total:Int! page:Int pageSize:Int}
- type StaffPartner {id:ID! name:String! code:String! sample:Boolean! experienceYears:Int rating:Int onDuty:Boolean zones:[String!] dispatchState:String orderId:ID}
+ type StaffPartner {id:ID! name:String! code:String! sample:Boolean! experienceYears:Int rating:Int onDuty:Boolean zones:[String!] vehicleType:String profileDetails:JSON completedOrders:Int dispatchState:String orderId:ID}
  type StaffPartnerPage {items:[StaffPartner!]!}
  input StaffProductInput {name:String! description:String category:String discountPercent:Int offerStartsAt:String offerEndsAt:String price:Int! stock:Int! imageData:String expectedUpdatedAt:String}
  input StaffStockInput {delta:Int! reason:String!}

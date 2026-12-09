@@ -338,7 +338,7 @@ export const ProfitDashboard = defineComponent({
           ? h("p", { class: "tools-note", role: "status" }, notice.value)
           : null,
         report.value
-          ? h("div", [
+          ? h("div", { class: "profit-report" }, [
               h(
                 "div",
                 { class: "profit-kpis" },

@@ -10,7 +10,7 @@ export async function syncAutomaticDeliveries(now=Date.now()) {
   await tx.$executeRaw`UPDATE store_delivery_assignments a SET released_at=${new Date(now)} FROM orders o JOIN store_order_details d ON d.order_id=o.id WHERE a.order_id=o.id AND a.released_at IS NULL AND (o.status='cancelled' OR d.payload->'tracking'->>'stage'='delivered' OR d.payload->'payment'->>'state' IN ('refunded','refund_pending','cancelled','failed'))`;
   const orders=await tx.$queryRaw<Array<{id:string;payload:any}>>`SELECT o.id,d.payload FROM orders o JOIN store_order_details d ON d.order_id=o.id WHERE o.status='confirmed' AND COALESCE(d.payload->'tracking'->>'stage','')<>'delivered' AND COALESCE(d.payload->'payment'->>'state','') NOT IN ('refunded','refund_pending','cancelled','failed') ORDER BY d.payload->>'confirmedAt',o.id FOR UPDATE OF o,d`;
   for(const order of orders){
-   const payload=order.payload;
+   const payload=order.payload;const before=JSON.stringify(payload);
    const start=Date.parse(payload.confirmedAt??'');
    if(!Number.isFinite(start)||start>now)continue;
    // Preserve completed historical orders without assigning a new courier to them.
@@ -39,7 +39,7 @@ export async function syncAutomaticDeliveries(now=Date.now()) {
     if(tracking.stage==='delivered')await tx.$executeRaw`UPDATE store_delivery_assignments SET released_at=${new Date(now)} WHERE id=${assigned.id}::uuid`;
    }
    payload.tracking=tracking;
-   await tx.$executeRaw`UPDATE store_order_details SET payload=${JSON.stringify(payload)}::jsonb WHERE order_id=${order.id}::uuid`;
+   if(JSON.stringify(payload)!==before)await tx.$executeRaw`UPDATE store_order_details SET payload=${JSON.stringify(payload)}::jsonb WHERE order_id=${order.id}::uuid`;
   }
  },{timeout:30000});
 }
